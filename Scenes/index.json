@@ -1,0 +1,907 @@
+{
+  "schema": 1,
+  "version": "v0.1.0",
+  "repository": "Chaotic-Pendulum/Gensokyo-3D",
+  "unit": "m",
+  "up": "+Z",
+  "blender": "5.2.1",
+  "scenes": {
+    "01": {
+      "id": "01",
+      "title": "博丽神社与东部山境",
+      "revision": "air1",
+      "file": "Scenes/01-Hakurei-Shrine/01-Hakurei-Shrine.blend",
+      "sha256": "2f1ac3851130f287d165cc59137e55bd6906fbb3cb4cd78539c33e16f081dc23",
+      "bytes": 213197351,
+      "archive": "01-Hakurei-Shrine.zip",
+      "archive_size": 213198495,
+      "archive_sha256": "945ddb5a85e1accc44e0e6e633ce73d6dcd6f6bcc82df697b907cd2f6828748d",
+      "camera_count": 64,
+      "packed_images": 51,
+      "room_count": 18,
+      "fonts": [],
+      "member_files": [
+        "01-Hakurei-Shrine.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "office",
+        "gm_f1045",
+        "hf_ember",
+        "hf_hatch",
+        "hf_vermilion",
+        "tea"
+      ]
+    },
+    "02": {
+      "id": "02",
+      "title": "人类村落与田园",
+      "revision": "build2",
+      "file": "Scenes/02-Human-Village/02-Human-Village.blend",
+      "sha256": "ffde85b2b9836b1c922a70e683844cb301b76d8a82b6958860bbcdf202f23f5c",
+      "bytes": 315446514,
+      "archive": "02-Human-Village.zip",
+      "archive_size": 315447619,
+      "archive_sha256": "7c103c6d20dd5622b21b91290300ecd93a979879f567a3166a8e8174ce8d5c4e",
+      "camera_count": 287,
+      "packed_images": 43,
+      "room_count": 199,
+      "fonts": [],
+      "member_files": [
+        "02-Human-Village.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "bf_door",
+        "bf_loft",
+        "bf_reading",
+        "bf_counter",
+        "by_approach",
+        "by_biku"
+      ]
+    },
+    "03": {
+      "id": "03",
+      "title": "雾之湖与红魔馆",
+      "revision": "build2",
+      "file": "Scenes/03-Misty-Lake/03-Misty-Lake.blend",
+      "sha256": "8888ea4f5d5ac95a7c318f2a4bd8493b16ea2f421babd854d6424068639e2b3d",
+      "bytes": 237685172,
+      "archive": "03-Misty-Lake.zip",
+      "archive_size": 237686236,
+      "archive_sha256": "098b610991701d924ac3ec9ce3f5a064a58b42c0812e8b34cc5f3b8813636dfa",
+      "camera_count": 64,
+      "packed_images": 29,
+      "room_count": 103,
+      "fonts": [],
+      "member_files": [
+        "03-Misty-Lake.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "lib03_hall",
+        "lib03_press",
+        "lib03_leaf",
+        "rt03_eave",
+        "rt03_dial",
+        "rt03_turn"
+      ]
+    },
+    "04": {
+      "id": "04",
+      "title": "妖怪之山与守矢神社",
+      "revision": "build4",
+      "file": "Scenes/04-Youkai-Mountain/04-Youkai-Mountain.blend",
+      "sha256": "ef50c0c06f6bd72539c402acc3cf750cd0903e5fb2c18f753ceef8f42297c556",
+      "bytes": 662176218,
+      "archive": "04-Youkai-Mountain.zip",
+      "archive_size": 662179597,
+      "archive_sha256": "c1f9eba3e61becb567d762eb18a9a199832475e4b06eaa47f51c8183ea1325b8",
+      "camera_count": 196,
+      "packed_images": 52,
+      "room_count": 122,
+      "fonts": [
+        "Yuji Syuku Regular"
+      ],
+      "member_files": [
+        "04-Youkai-Mountain.blend",
+        "NOTICE.txt",
+        "OFL-Yuji-Syuku-Regular.txt"
+      ],
+      "featured_cameras": [
+        "g4_walk",
+        "g4_rill",
+        "ya4_switch",
+        "ya4_cloud",
+        "ya4_hush",
+        "ya4_cedar"
+      ]
+    },
+    "05": {
+      "id": "05",
+      "title": "魔法森林与西侧边界",
+      "revision": "build5",
+      "file": "Scenes/05-Forest-of-Magic/05-Forest-of-Magic.blend",
+      "sha256": "876d09348b8c36065357f2974506a725187e6aff4ea1fc8a4a58650ce3e8f4ca",
+      "bytes": 374248703,
+      "archive": "05-Forest-of-Magic.zip",
+      "archive_size": 374249862,
+      "archive_sha256": "e4a082e9e8b5b330e0c27c9bfea0eb6027af9ff92b24c83c6d400025f352a02d",
+      "camera_count": 91,
+      "packed_images": 50,
+      "room_count": 30,
+      "fonts": [],
+      "member_files": [
+        "05-Forest-of-Magic.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "r05_fork",
+        "r05_bridge",
+        "r05_rill",
+        "r05_return",
+        "m37_approach",
+        "m37_afterrain"
+      ]
+    },
+    "06": {
+      "id": "06",
+      "title": "迷途竹林与永远亭",
+      "revision": "sill1",
+      "file": "Scenes/06-Bamboo-Forest/06-Bamboo-Forest.blend",
+      "sha256": "273a1937b387a1021059f562b46bfb1481140cf2a66c8762bf40573f02d8f620",
+      "bytes": 126421893,
+      "archive": "06-Bamboo-Forest.zip",
+      "archive_size": 126422924,
+      "archive_sha256": "888c49f0aaf00145c0ca2374d42ca31419e0ca77d6cebb3c0fa94f49df7df419",
+      "camera_count": 86,
+      "packed_images": 18,
+      "room_count": 22,
+      "fonts": [],
+      "member_files": [
+        "06-Bamboo-Forest.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "sk06_dais",
+        "sk06_wake"
+      ]
+    },
+    "07": {
+      "id": "07",
+      "title": "太阳花田与山野",
+      "revision": "build3",
+      "file": "Scenes/07-Garden-of-the-Sun/07-Garden-of-the-Sun.blend",
+      "sha256": "451d80cc3cc8cc8d929faa5871d6ea971ea66955815f67f6bea3848ef2744772",
+      "bytes": 334112950,
+      "archive": "07-Garden-of-the-Sun.zip",
+      "archive_size": 334114043,
+      "archive_sha256": "6ce4dfabe779c132194d2529452ef40985ba35f9bc096365cf695e35a58cb10b",
+      "camera_count": 61,
+      "packed_images": 15,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "07-Garden-of-the-Sun.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "c07_col",
+        "c07_verge",
+        "j81_exit",
+        "j81_meadow",
+        "j81_home",
+        "j81_dew"
+      ]
+    },
+    "08": {
+      "id": "08",
+      "title": "命莲寺与地下大祀庙",
+      "revision": "build4",
+      "file": "Scenes/08-Myouren-Temple/08-Myouren-Temple.blend",
+      "sha256": "3bdd64e326db529538c825e6a270c05b3a2c463175f9de441be6ff5b49597735",
+      "bytes": 295950436,
+      "archive": "08-Myouren-Temple.zip",
+      "archive_size": 295955899,
+      "archive_sha256": "cbac70d6bc9a3c44d6ba36412ed960f2e98d21cbba1d68f34a85c1bd62997e02",
+      "camera_count": 180,
+      "packed_images": 47,
+      "room_count": 64,
+      "fonts": [
+        "Ma Shan Zheng Regular",
+        "Yuji Syuku Regular"
+      ],
+      "member_files": [
+        "08-Myouren-Temple.blend",
+        "NOTICE.txt",
+        "OFL-Ma-Shan-Zheng-Regular.txt",
+        "OFL-Yuji-Syuku-Regular.txt"
+      ],
+      "featured_cameras": [
+        "p08_south",
+        "p08_back",
+        "p08_morning",
+        "p08_fold"
+      ]
+    },
+    "09": {
+      "id": "09",
+      "title": "旧地狱、旧都与地灵殿",
+      "revision": "build3",
+      "file": "Scenes/09-Former-Hell/09-Former-Hell.blend",
+      "sha256": "4f7650f7b034b3ed649f85342885e937d73ce29c35e581ad78e267c6284f28f4",
+      "bytes": 158936985,
+      "archive": "09-Former-Hell.zip",
+      "archive_size": 158937985,
+      "archive_sha256": "8183bd1b2f6aed762b97d0794eb23e5363fb1a21c0b98b2a034f6a0c31185ec1",
+      "camera_count": 141,
+      "packed_images": 14,
+      "room_count": 1917,
+      "fonts": [],
+      "member_files": [
+        "09-Former-Hell.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "r09_furnace",
+        "r09_overpass",
+        "r09_market",
+        "r09_wind",
+        "f09_alley",
+        "f09_scales"
+      ]
+    },
+    "10": {
+      "id": "10",
+      "title": "冥界与白玉楼",
+      "revision": "build2",
+      "file": "Scenes/10-Netherworld/10-Netherworld.blend",
+      "sha256": "849f57394500b4d8befff617449a74c2ec3490c45b7e3f6b04eb181334aa6fbb",
+      "bytes": 318764730,
+      "archive": "10-Netherworld.zip",
+      "archive_size": 318765847,
+      "archive_sha256": "b15a70964cee9f1b597a97d6fa534eaa82398612640d7daac884c43090b8dbe9",
+      "camera_count": 74,
+      "packed_images": 49,
+      "room_count": 18,
+      "fonts": [],
+      "member_files": [
+        "10-Netherworld.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "R10_pass",
+        "R10_hand",
+        "R10_turn",
+        "R10_gateward",
+        "F10_enter",
+        "F10_read"
+      ]
+    },
+    "11": {
+      "id": "11",
+      "title": "林木与林下植被",
+      "revision": "deep2",
+      "file": "Scenes/11-Botanical-Library/11-Botanical-Library.blend",
+      "sha256": "52cf66a47d5bb33c50a6f8b9984407e77224b839fcad68e558ca3b898bfd35bc",
+      "bytes": 255303337,
+      "archive": "11-Botanical-Library.zip",
+      "archive_size": 255304340,
+      "archive_sha256": "a1807d3394d0b6f50362d114efe5d80f23b9b04c136aa5430d257e730f166e07",
+      "camera_count": 15,
+      "packed_images": 14,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "11-Botanical-Library.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "j11_spring",
+        "j11_summer",
+        "j11_autumn",
+        "j11_winter"
+      ]
+    },
+    "12": {
+      "id": "12",
+      "title": "水系道路与跨区衔接",
+      "revision": "join1",
+      "file": "Scenes/12-Terrain-Junctions/12-Terrain-Junctions.blend",
+      "sha256": "fa4949fce1f3f83ccc7e868f671af025dc699e2ae1966f18bfcc4522872143fe",
+      "bytes": 334769879,
+      "archive": "12-Terrain-Junctions.zip",
+      "archive_size": 334771015,
+      "archive_sha256": "41a3fb4f9929d20d7f87e61a34891ccf4fe5cbd7fa7d9f765b81d9391d06b4bf",
+      "camera_count": 21,
+      "packed_images": 40,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "12-Terrain-Junctions.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "h12_pass",
+        "h12_divide",
+        "h12_edge",
+        "h12_home"
+      ]
+    },
+    "13": {
+      "id": "13",
+      "title": "东麓山道与山脚",
+      "revision": "build1",
+      "file": "Scenes/13-Eastern-Foothills/13-Eastern-Foothills.blend",
+      "sha256": "6a34cf1f0c4407bff4f4a1bdf78450e78b738f3bc67f65aaaecd4b912dd9d30f",
+      "bytes": 361160026,
+      "archive": "13-Eastern-Foothills.zip",
+      "archive_size": 362227967,
+      "archive_sha256": "c601ba0de6e47222898809f690adbc326071756e3a98373f0c1b6e2b5cef0cbc",
+      "camera_count": 29,
+      "packed_images": 69,
+      "room_count": 1,
+      "fonts": [],
+      "member_files": [
+        "13-Eastern-Foothills.blend",
+        "NOTICE.txt",
+        "脚下实测.json"
+      ],
+      "featured_cameras": [
+        "j13_turn",
+        "j13_mouth",
+        "j13_coal",
+        "j13_back",
+        "e13_tanbo",
+        "e13_tenbin"
+      ]
+    },
+    "14": {
+      "id": "14",
+      "title": "西境林路与湖岸",
+      "revision": "build4",
+      "file": "Scenes/14-Western-Woodlands/14-Western-Woodlands.blend",
+      "sha256": "83fb6e29898fb5c050e5ae72991a5b47d3560f6e4a69ad8194d73a2232d09f53",
+      "bytes": 363991688,
+      "archive": "14-Western-Woodlands.zip",
+      "archive_size": 363992816,
+      "archive_sha256": "e1bee15837d001fd03940082f81d0859fd69bae19b5ea2872b900001099f49f4",
+      "camera_count": 24,
+      "packed_images": 54,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "14-Western-Woodlands.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "h14_light",
+        "h14_legend",
+        "h14_cart",
+        "h14_return",
+        "j14_decide",
+        "j14_north"
+      ]
+    },
+    "15": {
+      "id": "15",
+      "title": "南境原野与竹径",
+      "revision": "build3",
+      "file": "Scenes/15-Southern-Fields/15-Southern-Fields.blend",
+      "sha256": "c17cef1913f6a02ce27dc73cb7915b45522e9107f888de140e9f0b076f8ddf3d",
+      "bytes": 447730525,
+      "archive": "15-Southern-Fields.zip",
+      "archive_size": 447731663,
+      "archive_sha256": "f5dc0ccf1b1fa3848e3ee290a10549f1f823b8e7bb3879a73908a03ad47b22e2",
+      "camera_count": 36,
+      "packed_images": 27,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "15-Southern-Fields.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "j15_fork",
+        "j15_rill",
+        "j15_lace",
+        "j15_col",
+        "c15_enter",
+        "c15_return"
+      ]
+    },
+    "16": {
+      "id": "16",
+      "title": "风穴与地底通道",
+      "revision": "build2",
+      "file": "Scenes/16-Underground-Passage/16-Underground-Passage.blend",
+      "sha256": "ac5ac00f0a05a85d9fcfe35c539172bad26d6e6bbff3ecb401ff9c4a16edb78e",
+      "bytes": 197614530,
+      "archive": "16-Underground-Passage.zip",
+      "archive_size": 197615699,
+      "archive_sha256": "2097372c15fb59f9ca406aa02ccdfa1adf91e7ec8668c2b69d40256281ba0c1d",
+      "camera_count": 31,
+      "packed_images": 39,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "16-Underground-Passage.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "w16w_axis",
+        "w16w_in",
+        "w16w_depth",
+        "w16w_lip"
+      ]
+    },
+    "17": {
+      "id": "17",
+      "title": "人里北郊与寺前参道",
+      "revision": "build6",
+      "file": "Scenes/17-Temple-Approach/17-Temple-Approach.blend",
+      "sha256": "bd3419ade58ad00e07b9fd9528c55f7f64e2f479f9294865088ed9ed58dee7bf",
+      "bytes": 284434554,
+      "archive": "17-Temple-Approach.zip",
+      "archive_size": 284437897,
+      "archive_sha256": "1f79a1957d1c01ff09fead2aad303efe7214352a3fc5b1a26e8fc02017546f17",
+      "camera_count": 28,
+      "packed_images": 50,
+      "room_count": 6,
+      "fonts": [
+        "Yuji Syuku Regular"
+      ],
+      "member_files": [
+        "17-Temple-Approach.blend",
+        "NOTICE.txt",
+        "OFL-Yuji-Syuku-Regular.txt"
+      ],
+      "featured_cameras": [
+        "r17_roast",
+        "h17_sweep",
+        "h17_fold"
+      ]
+    },
+    "W11": {
+      "id": "W11",
+      "title": "辉针城与高空",
+      "revision": "wood2",
+      "file": "Scenes/W11-Shining-Needle-Castle/W11-Shining-Needle-Castle.blend",
+      "sha256": "869a8c55933eb2b0962d7c2dc5ea362426fd061dceba41718bcda386f24766bb",
+      "bytes": 58510060,
+      "archive": "W11-Shining-Needle-Castle.zip",
+      "archive_size": 58510943,
+      "archive_sha256": "381402db5ca650875e5b4ba3e65edeb15cad0a1e8ec1d6c8812e7b239cee2cd0",
+      "camera_count": 20,
+      "packed_images": 0,
+      "room_count": 8,
+      "fonts": [],
+      "member_files": [
+        "W11-Shining-Needle-Castle.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W11R_Threshold",
+        "W11R_Fold",
+        "W11R_Arch"
+      ]
+    },
+    "W12": {
+      "id": "W12",
+      "title": "三途河与彼岸",
+      "revision": "build2",
+      "file": "Scenes/W12-Sanzu-River/W12-Sanzu-River.blend",
+      "sha256": "bde496da62744d503373cbd54722a89736f4db88b65d8f64105f6abd07973263",
+      "bytes": 49623467,
+      "archive": "W12-Sanzu-River.zip",
+      "archive_size": 49624283,
+      "archive_sha256": "a5748b5d8e33db85e16d3c92b39ca91841ca4ae8c7d50c50b1ef0a36634ec891",
+      "camera_count": 18,
+      "packed_images": 0,
+      "room_count": 3,
+      "fonts": [],
+      "member_files": [
+        "W12-Sanzu-River.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "S12_hearing",
+        "S12_mend",
+        "S12_return",
+        "S12_reeds",
+        "F12_graze",
+        "F12_arrival"
+      ]
+    },
+    "W13": {
+      "id": "W13",
+      "title": "天界与玄云海",
+      "revision": "build3",
+      "file": "Scenes/W13-Heaven/W13-Heaven.blend",
+      "sha256": "6f41b3506857623476a0bd9090861ccf347f46c0fc0ce6a2b9332ef7b34ee3b7",
+      "bytes": 71661830,
+      "archive": "W13-Heaven.zip",
+      "archive_size": 71662610,
+      "archive_sha256": "e3046fd49eb80424e47dad65caf59c6509148da09e2bbeae68e6fdb1e60d3636",
+      "camera_count": 19,
+      "packed_images": 0,
+      "room_count": 7,
+      "fonts": [],
+      "member_files": [
+        "W13-Heaven.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W13J_F695",
+        "W13J_Sward"
+      ]
+    },
+    "W14": {
+      "id": "W14",
+      "title": "仙界与修行地",
+      "revision": "air2",
+      "file": "Scenes/W14-Senkai/W14-Senkai.blend",
+      "sha256": "e447499e8d6876648996100ed02616a5dd89359f2325b77b29c90e382736db3e",
+      "bytes": 65372628,
+      "archive": "W14-Senkai.zip",
+      "archive_size": 65373409,
+      "archive_sha256": "ab812ba396b156db0851828013f3f9473eee66d23bd447e2dced145ade65e31a",
+      "camera_count": 26,
+      "packed_images": 0,
+      "room_count": 11,
+      "fonts": [],
+      "member_files": [
+        "W14-Senkai.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W14_Reed"
+      ]
+    },
+    "W15": {
+      "id": "W15",
+      "title": "现地狱与畜生界",
+      "revision": "air2",
+      "file": "Scenes/W15-Hell-and-Animal-Realm/W15-Hell-and-Animal-Realm.blend",
+      "sha256": "7883ad32872dbfd41c90f8021195c137b5cdc380d89ecb5fa07215e39da635b1",
+      "bytes": 23773889,
+      "archive": "W15-Hell-and-Animal-Realm.zip",
+      "archive_size": 23774774,
+      "archive_sha256": "d261050e082403173e54438119444d65f8b00f05d61ba80278b742465c3b1106",
+      "camera_count": 26,
+      "packed_images": 0,
+      "room_count": 224,
+      "fonts": [],
+      "member_files": [
+        "W15-Hell-and-Animal-Realm.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W15_Tide"
+      ]
+    },
+    "W16": {
+      "id": "W16",
+      "title": "月之都与静海",
+      "revision": "build3",
+      "file": "Scenes/W16-Lunar-Capital/W16-Lunar-Capital.blend",
+      "sha256": "d3f413ff15b2c93bfadece313442a22f829264810c5122e9a565a2e72d0725b7",
+      "bytes": 66490660,
+      "archive": "W16-Lunar-Capital.zip",
+      "archive_size": 66491488,
+      "archive_sha256": "3e0d5edfb44afea0664f6f35a3398cf2fe44f327b148f24d86541bd5f3ca5b4c",
+      "camera_count": 23,
+      "packed_images": 0,
+      "room_count": 24,
+      "fonts": [],
+      "member_files": [
+        "W16-Lunar-Capital.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "w16h_letter",
+        "w16h_trays",
+        "w16h_peach",
+        "w16h_sign"
+      ]
+    },
+    "W17": {
+      "id": "W17",
+      "title": "梦境世界",
+      "revision": "build3",
+      "file": "Scenes/W17-Dream-World/W17-Dream-World.blend",
+      "sha256": "1cdf3fa1f54945d1e58239e4cb2ab449e94957d5190ba980b134b9286d9df21c",
+      "bytes": 49977721,
+      "archive": "W17-Dream-World.zip",
+      "archive_size": 49978531,
+      "archive_sha256": "2db7898c372087c6e0075ab98242229162a76ce0fb50c5c244a498ab1a9e804d",
+      "camera_count": 29,
+      "packed_images": 0,
+      "room_count": 7,
+      "fonts": [],
+      "member_files": [
+        "W17-Dream-World.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "k17_door",
+        "k17_clips",
+        "k17_arc",
+        "k17_back"
+      ]
+    },
+    "W18": {
+      "id": "W18",
+      "title": "后户之国",
+      "revision": "build2",
+      "file": "Scenes/W18-Land-of-the-Back-Door/W18-Land-of-the-Back-Door.blend",
+      "sha256": "c002f368cedc3c72a8896db1943c238c1633fde24e7aca327d32f26b2dc2d823",
+      "bytes": 33384884,
+      "archive": "W18-Land-of-the-Back-Door.zip",
+      "archive_size": 33385764,
+      "archive_sha256": "4df30cea2dc266ca8765c20a6c409b20cbf4e0e4aceb55dc1be05cfe7e28e764",
+      "camera_count": 17,
+      "packed_images": 0,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "W18-Land-of-the-Back-Door.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W18_Lintel",
+        "FH18_Slant",
+        "FH18_Hills"
+      ]
+    },
+    "W19": {
+      "id": "W19",
+      "title": "魔界与法界",
+      "revision": "build2",
+      "file": "Scenes/W19-Makai-and-Hokkai/W19-Makai-and-Hokkai.blend",
+      "sha256": "9585473aeb64561265378a2262fec8b41a70ab1cfbf679cd014dd7c236833c1c",
+      "bytes": 35124548,
+      "archive": "W19-Makai-and-Hokkai.zip",
+      "archive_size": 35125393,
+      "archive_sha256": "bde68ac44bc0622bb88d663323e6b57a8bc61f4d4003397bc3bf32eb2ec5b86d",
+      "camera_count": 23,
+      "packed_images": 0,
+      "room_count": 1,
+      "fonts": [],
+      "member_files": [
+        "W19-Makai-and-Hokkai.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W19M_F554",
+        "W19M_F656",
+        "W19M_Drain"
+      ]
+    },
+    "W20": {
+      "id": "W20",
+      "title": "八云邸与边界异景",
+      "revision": "build2",
+      "file": "Scenes/W20-Yakumo-Residence/W20-Yakumo-Residence.blend",
+      "sha256": "a7f9378fe5dbf90ad01d5cb4f685ad54d200c63aba849c17ee31ed4806e4eac9",
+      "bytes": 25998356,
+      "archive": "W20-Yakumo-Residence.zip",
+      "archive_size": 25999210,
+      "archive_sha256": "e0017cd179895f839c79d9558bead59d0d83749107e67fcdafc53f1b585d6deb",
+      "camera_count": 24,
+      "packed_images": 0,
+      "room_count": 8,
+      "fonts": [],
+      "member_files": [
+        "W20-Yakumo-Residence.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "w20g_gate",
+        "w20g_return",
+        "w20g_tools",
+        "w20g_window"
+      ]
+    },
+    "W21": {
+      "id": "W21",
+      "title": "外界与秘封行旅",
+      "revision": "build3",
+      "file": "Scenes/W21-Outside-World/W21-Outside-World.blend",
+      "sha256": "e1fa08f249b9db6b75ab744025ccebe6f23e64e425fdd3b205db2d719a025486",
+      "bytes": 98933668,
+      "archive": "W21-Outside-World.zip",
+      "archive_size": 98934498,
+      "archive_sha256": "479da5f2b89fa0942e05b274cad377f186ae73793d8caf9a5c67e23982dedfcd",
+      "camera_count": 36,
+      "packed_images": 1,
+      "room_count": 18,
+      "fonts": [],
+      "member_files": [
+        "W21-Outside-World.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W21B_441",
+        "W21B_Nightcap",
+        "W21B_1",
+        "W21B_696",
+        "W21M_Collar",
+        "W21M_Stair"
+      ]
+    },
+    "W22": {
+      "id": "W22",
+      "title": "鸟船遗迹",
+      "revision": "build3",
+      "file": "Scenes/W22-Trojan-Green-Asteroid/W22-Trojan-Green-Asteroid.blend",
+      "sha256": "c4dc9b2b3f02076e5464872a0a3388fe5db448721b037bedd86acf8a77352d11",
+      "bytes": 30985132,
+      "archive": "W22-Trojan-Green-Asteroid.zip",
+      "archive_size": 30986009,
+      "archive_sha256": "b54a857d3acd13f74050424b23697b9988bfee3e9281f70851e8babd6ae0e6b4",
+      "camera_count": 24,
+      "packed_images": 0,
+      "room_count": 10,
+      "fonts": [],
+      "member_files": [
+        "W22-Trojan-Green-Asteroid.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W22M_Log",
+        "W22M_Time",
+        "W22M_Return",
+        "W22J_001",
+        "W22J_286",
+        "W22J_670"
+      ]
+    },
+    "W23": {
+      "id": "W23",
+      "title": "灵长新益京",
+      "revision": "build3",
+      "file": "Scenes/W23-Primate-Spirit-Garden/W23-Primate-Spirit-Garden.blend",
+      "sha256": "a1a28035c9b181cfea8a9254ec562e47b858455131852e3f5e5a80168d114b42",
+      "bytes": 23682941,
+      "archive": "W23-Primate-Spirit-Garden.zip",
+      "archive_size": 23683821,
+      "archive_sha256": "9e205e5b4c3a17572d7a5ea57749451f4ab3b91c4b78d6d5ae27fcfec9ac38bf",
+      "camera_count": 25,
+      "packed_images": 0,
+      "room_count": 9,
+      "fonts": [],
+      "member_files": [
+        "W23-Primate-Spirit-Garden.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W23M_Mouth",
+        "W23J_Landing",
+        "W23J_Pane",
+        "W23J_F1",
+        "W23Q_F245",
+        "W23Q_F749"
+      ]
+    },
+    "W24": {
+      "id": "W24",
+      "title": "梦幻世界与梦幻馆",
+      "revision": "air1",
+      "file": "Scenes/W24-Fantasy-World/W24-Fantasy-World.blend",
+      "sha256": "4a5254cb789b3e3446bf4087bd8e26444416f84563e539fcf9a399c05512b22f",
+      "bytes": 32869016,
+      "archive": "W24-Fantasy-World.zip",
+      "archive_size": 32869845,
+      "archive_sha256": "c0870661ada5fe7c30bb707763adc162f9d299571b35201f254785fb309a7730",
+      "camera_count": 19,
+      "packed_images": 0,
+      "room_count": 10,
+      "fonts": [],
+      "member_files": [
+        "W24-Fantasy-World.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "l24_keys",
+        "l24_supper"
+      ]
+    },
+    "W25": {
+      "id": "W25",
+      "title": "旧作东之国与幻梦界",
+      "revision": "build3",
+      "file": "Scenes/W25-Eastern-Land/W25-Eastern-Land.blend",
+      "sha256": "3f5863592e0e9d0b2890f80206f9d7c937d0acbb78d55d3e419a254bb141d6ae",
+      "bytes": 23735874,
+      "archive": "W25-Eastern-Land.zip",
+      "archive_size": 23736700,
+      "archive_sha256": "82d5232ab1bf41f289ac624ec7db4bd77952dfabb75c552b0b428ad46b420488",
+      "camera_count": 23,
+      "packed_images": 0,
+      "room_count": 5,
+      "fonts": [],
+      "member_files": [
+        "W25-Eastern-Land.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W25M_Ridge",
+        "W25M_Signal",
+        "W25M_Board",
+        "W25M_Recall",
+        "W25_Dawn",
+        "W25F_Kasa"
+      ]
+    },
+    "W26": {
+      "id": "W26",
+      "title": "旧作魔界与万魔殿",
+      "revision": "build1",
+      "file": "Scenes/W26-Pandemonium/W26-Pandemonium.blend",
+      "sha256": "d94f5a8d02bfb1e124f9411f89bc2581236fe709057476551ffa8d07e82037b3",
+      "bytes": 49110766,
+      "archive": "W26-Pandemonium.zip",
+      "archive_size": 49111583,
+      "archive_sha256": "ab65a9f813f12e5243cdbab37835adf434201dd2640517455548eac4be23214b",
+      "camera_count": 21,
+      "packed_images": 0,
+      "room_count": 16,
+      "fonts": [],
+      "member_files": [
+        "W26-Pandemonium.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "s26_arc",
+        "s26_hush",
+        "s26_oil",
+        "s26_home",
+        "y26_window",
+        "y26_lane"
+      ]
+    },
+    "W27": {
+      "id": "W27",
+      "title": "旧作地狱",
+      "revision": "build2",
+      "file": "Scenes/W27-Classic-Hell/W27-Classic-Hell.blend",
+      "sha256": "ba7b8cdcdafbd1b12a6e42327c76031e53dba91884eb7da97c7a8cbbad7cb62b",
+      "bytes": 21391834,
+      "archive": "W27-Classic-Hell.zip",
+      "archive_size": 21392651,
+      "archive_sha256": "43a4ce3a01a84652d87502e05d6df8b3e58bb9434dbb303723b340a5b582e6de",
+      "camera_count": 15,
+      "packed_images": 0,
+      "room_count": 2,
+      "fonts": [],
+      "member_files": [
+        "W27-Classic-Hell.blend",
+        "NOTICE.txt"
+      ],
+      "featured_cameras": [
+        "W27_Cinder",
+        "W27F_Talus"
+      ]
+    },
+    "basin": {
+      "id": "basin",
+      "title": "林下手水钵",
+      "revision": "spring",
+      "file": "Scenes/basin-Chozubachi/basin-Chozubachi.blend",
+      "sha256": "b31cc53e2b43c94401b33dc61b2fd8839ffd5c2e557df35fd3d1653649de3269",
+      "bytes": 181712560,
+      "archive": "basin-Chozubachi.zip",
+      "archive_size": 181713622,
+      "archive_sha256": "77ec45b7abb6a98b092821a56dab7da290d9cb0b1299977143784c9adad9f804",
+      "camera_count": 15,
+      "packed_images": 42,
+      "room_count": 0,
+      "fonts": [],
+      "member_files": [
+        "basin-Chozubachi.blend",
+        "NOTICE.txt"
+      ]
+    }
+  }
+}
