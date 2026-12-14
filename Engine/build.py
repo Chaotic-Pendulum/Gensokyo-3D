@@ -9,7 +9,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 LIBRARIES = (
     'd3d11', 'd3dcompiler_47', 'dxgi', 'gdi32', 'gdiplus', 'ole32', 'windowscodecs',
-    'shell32', 'user32', 'dxguid', 'winmm', 'oleaut32', 'shlwapi', 'uuid'
+    'shell32', 'user32', 'dxguid', 'winmm', 'oleaut32', 'shlwapi', 'uuid', 'cabinet', 'bcrypt', 'comdlg32'
 )
 
 
@@ -23,8 +23,8 @@ def main():
         cli.error('This snapshot targets Windows x64.')
     if not args.shaders_only and not args.zig:
         cli.error('Install Zig 0.14.1 on PATH or pass --zig PATH.')
-    subprocess.run([sys.executable, '-B', str(BASE / 'shaders.py')], cwd=BASE, check=True)
     if args.shaders_only:
+        subprocess.run([sys.executable, '-B', str(BASE / 'shaders.py')], cwd=BASE, check=True)
         return
     zig = str(Path(args.zig).resolve())
     output = BASE / 'bin'
@@ -32,7 +32,7 @@ def main():
     flags = [
         '-std=c++17', '-O0' if args.debug else '-O2', '-ffast-math', '-DNDEBUG',
         '-DUNICODE', '-D_UNICODE', '-I', 'src', '-Wno-microsoft-exception-spec',
-        '-Wno-missing-braces', '-Wno-deprecated-declarations', '-Wno-pragma-pack'
+        '-Wno-missing-braces', '-Wno-deprecated-declarations', '-Wno-pragma-pack', '-Wno-unqualified-std-cast-call'
     ]
     objects = []
     for source in sorted((BASE / 'src').glob('*.cpp')):
@@ -40,9 +40,11 @@ def main():
         print('Compiling', source.name, flush=True)
         subprocess.run([zig, 'c++', *flags, '-c', str(source), '-o', str(obj)], cwd=BASE, check=True)
         objects.append(str(obj))
-    print('Linking Skywalk.exe', flush=True)
-    subprocess.run([zig, 'c++', *flags, *objects, '-municode', '-mwindows',
-                    *('-l'+lib for lib in LIBRARIES), '-o', str(output / 'Skywalk.exe')],
+    resource = output / 'arrival.res'
+    subprocess.run([zig, 'rc', '-fo', str(resource), 'arrival.rc'], cwd=BASE, check=True)
+    print('Linking Play-Gensokyo.exe', flush=True)
+    subprocess.run([zig, 'c++', *flags, *objects, str(resource), '-s', '-municode', '-Wl,--subsystem,windows',
+                    *('-l'+lib for lib in LIBRARIES), '-o', str(output / 'Play-Gensokyo.exe')],
                    cwd=BASE, check=True)
 
 

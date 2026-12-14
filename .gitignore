@@ -29,3 +29,5 @@ __pycache__/
 /Engine/cache/
 /Generators/terrain/核验/
 /Cinematic/output/
+*.pak
+Skywalk-1.1.1/

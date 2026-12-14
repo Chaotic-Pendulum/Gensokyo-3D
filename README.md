@@ -1,5 +1,9 @@
 # 幻想乡 3D　·　Gensokyo
 
+**[下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　·　[首次启动与按键](Engine/README.md)　·　[完整资源包](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)
+
+双击 Play-Gensokyo.exe，选择“准备并进入”。首次通过已登录 GitHub 的默认浏览器下载约 10.6 GiB 资源，之后可离线进入。Windows 10 / 11 x64，建议预留 37 GiB。下载和游玩均不需要 Blender。
+
 沿着林间的石阶上博丽神社，推开社务所的门。再远一些，鸟船遗迹的温室里，树根已经长过了气闸。
 
 [按地点下载工程](Scenes/README.md)　·　[发行附件](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/v0.1.0)　·　[素材与许可](NOTICE.md)
@@ -26,7 +30,7 @@
 
 ## 下载与核对
 
-Git 保存源代码、导航资料和两张预览。模型随 [v0.1.0](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/v0.1.0) 单独分发。GitHub 的 **Source code** 压缩包不包含模型，克隆仓库无需 Git LFS。
+Git 保存源代码、资源清单、导航资料和预览图。Blender 模型随 [v0.1.0](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/v0.1.0) 单独分发。GitHub 的 **Source code** 压缩包不包含模型，克隆仓库无需 Git LFS。
 
 将附件完整解压至 `Scenes/`。下例核对鸟船遗迹，需 Python 3.11 或以上版本。
 
@@ -64,13 +68,11 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Cinemati
 
 20–22、43–44、51、66 号镜头使用历史版本或单独装配的镜水回廊。剪辑表保留了原始运镜设计，首版不含这 7 镜所需的场景文件。单帧示例使用预览参数，结果与最终调色成片会有差别。
 
-### 天游查看器
+### 天游实时漫游
 
-[Engine](Engine/)收录 Direct3D 11 查看器的运行时 C++17 源码和 HLSL 着色器。建筑与植被的实时分层、门内门外两侧的画面、地面接触和行走逻辑都可以在这里阅读。
+从博丽神社出发，在 33 处区域自由飞行和步行。按 Tab 选地点，T 落地，K 切换机位，L 查看房间，N 和 B 可找到结界。地表和地下道路连续，异界通过 25 对结界互通。
 
-在 64 位 Windows 上准备 Python 3.11 或以上版本，将 Zig 0.14.1 加入 PATH。在仓库根目录运行 `python Engine/build.py`，也可以传入 `--zig` 指定程序位置。编译产物在 `Engine/bin/` 和 `Engine/shaders/`。
-
-**这个源码快照无法直接启动全图漫游。** 查看器运行时还需要预计算的 `data/` 和 `取景簿/`，两者未随首版分发。编辑或渲染单个区域只需要该区域的 Blender 工程。
+[Windows 漫游版与 8 个独立资源包](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)包含运行所需的预计算数据，和 Blender 工程分开发行。安装、离线复制、修复与编译说明见 [Engine](Engine/README.md)。
 
 ## 关于本作
 

@@ -3,3 +3,5 @@
 *.ico binary
 *.blend binary
 *.zip binary
+*.ico binary
+*.pak binary

@@ -1,0 +1,32 @@
+// Win32 desktop icon and document identity
+#pragma code_page(65001)
+1 ICON "sky.ico"
+1 VERSIONINFO
+ FILEVERSION 1,1,1,0
+ PRODUCTVERSION 1,1,1,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0
+ FILEOS 0x40004L
+ FILETYPE 1
+ FILESUBTYPE 0
+ BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+   BLOCK "080404b0"
+   BEGIN
+      VALUE "FileDescription", "幻想乡 · 天游\0"
+      VALUE "FileVersion", "1.1.1\0"
+      VALUE "InternalName", "Skywalk\0"
+      VALUE "OriginalFilename", "Play-Gensokyo.exe\0"
+      VALUE "ProductName", "幻想乡 · 天游\0"
+      VALUE "ProductVersion", "1.1.1\0"
+   END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+    VALUE "Translation", 0x804, 1200
+ END
+END
+
+201 RCDATA "../Gallery/greenhouse.png"
+202 RCDATA "content.tsv"

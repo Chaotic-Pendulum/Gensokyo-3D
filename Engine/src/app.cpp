@@ -1,4 +1,5 @@
 #include "renderer.hpp"
+#include "arrival.hpp"
 #include "inside.hpp"
 #include "thermometer.hpp"
 #include "painter.hpp"
@@ -18,10 +19,7 @@ struct Args{
     float scalar(wstring name,float def)const{return stof(get(name,to_wstring(def)));}
 };
 void initializeRoot(){
-    wchar_t path[32768]={};DWORD n=GetModuleFileNameW(nullptr,path,32767);check(n>0,"executable");
-    root=fs::path(path).parent_path();
-
-    if(!fs::is_directory(root/"data")&&fs::is_directory(root.parent_path()/"data"))root=root.parent_path();
+    root=arrival::content_root();
     dataDir=root/"data";cacheDir=root/"runs";fs::create_directories(cacheDir);
     check(fs::is_directory(dataDir),"data folder");
 }
@@ -190,8 +188,8 @@ struct Application{
     void makeWindow(int w,int h,bool fullscreen){
         WNDCLASSEXW wc{sizeof(wc)};wc.hInstance=module;
         wc.style=CS_HREDRAW|CS_VREDRAW;wc.lpfnWndProc=callback;
-        wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);wc.hIcon=LoadIconW(nullptr,IDI_APPLICATION);
-        wc.hIconSm=wc.hIcon;
+        wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);wc.hIcon=LoadIconW(module,MAKEINTRESOURCEW(1));
+        wc.hIconSm=(HICON)LoadImageW(module,MAKEINTRESOURCEW(1),IMAGE_ICON,16,16,LR_DEFAULTCOLOR);
         wc.lpszClassName=L"GensokyoFreeskyWindowV1";RegisterClassExW(&wc);
         RECT r{0,0,w,h};
         DWORD style=fullscreen?WS_POPUP:WS_OVERLAPPEDWINDOW;
@@ -926,15 +924,55 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,LPWSTR,int){
         single=CreateMutexW(nullptr,FALSE,L"Local\\GensokyoNativeFlightWindow");
         if(single&&GetLastError()==ERROR_ALREADY_EXISTS){
             auto w=FindWindowW(L"GensokyoFreeskyWindowV1",nullptr);
+            if(!w)w=FindWindowW(L"GensokyoArrival",nullptr);
             if(w){if(IsIconic(w))ShowWindow(w,SW_RESTORE);SetForegroundWindow(w);}
             CloseHandle(single);CoUninitialize();return 0;
         }
     }
     timeBeginPeriod(1);int code=0;
-    try{auto app=make_unique<Application>();code=app->run(h);}
+    try {
+        Args args;
+        const bool offline=args.has(L"--prepare-only") || args.has(L"--verify-content");
+        const int state=arrival::prepare(h, args.has(L"--prepare-only"), args.get(L"--packs",L""), args.has(L"--verify-content"), args.has(L"--repair"));
+        if (state<0) code=2;
+        else if(state>0 && offline) {
+            initializeRoot();
+            Navigation world;
+            world.read();
+            check(world.sites.size()==33 && world.gates.size()==50 && world.tracks.size()==9,"World catalogue incomplete");
+            for (int i=0;i<int(world.gates.size());++i) {
+                int j=world.gates[i].reverse;
+                check(j>=0 && j<int(world.gates.size()) && world.gates[j].reverse==i,"Missing return portal");
+                check(world.gates[j].src==world.gates[i].dest && world.gates[j].dest==world.gates[i].src,"Wrong return destination");
+            }
+            size_t views=0;
+            for(int i=0;i<33;i++){
+                views+=world.moments[i].size();
+                for(int j=0;j<33;j++)if(i!=j)
+                    check(!world.routeTo(i,j).empty(),"No path between two regions");
+            }
+            check(views==1780,"Camera catalogue incomplete");
+            for(const auto& path:world.tracks){
+                check(path.points.size()>1 && path.length.size()==path.points.size() &&
+                      path.areas.size()==path.thresholds.size()+1,"Road data incomplete");
+                for(float d=0;d<path.length.back();d+=1.f){
+                    auto p=path.at(d);
+                    check(path.atZone(d)>=0 && path.atZone(d)<33 && isfinite(p.x) &&
+                          isfinite(p.y) && isfinite(p.z),"Invalid point on a route");
+                }
+            }
+            Interior visits;
+            visits.init(world);
+            check(visits.roomCount==2863 && visits.openCount==1295 &&
+                  visits.validate()==L"4158","Room and public-path round trips incomplete");
+        } else if (state>0) {
+            auto app=make_unique<Application>();
+            code=app->run(h);
+        }
+    }
     catch(const exception& e){
         code=2;logline("Failure: ",e.what());
-        if(!Args().has(L"--bench"))MessageBoxW(nullptr,(L"启动未完成\n"+wide(e.what())).c_str(),L"天游",MB_ICONERROR|MB_OK);
+        if(!Args().has(L"--bench")&&!Args().has(L"--prepare-only")&&!Args().has(L"--verify-content"))MessageBoxW(nullptr,(L"启动未完成\n"+wide(e.what())).c_str(),L"天游",MB_ICONERROR|MB_OK);
     }
     timeEndPeriod(1);if(single)CloseHandle(single);
     // GDI+ objects cached in the UI are owned by this thread until process exit.
