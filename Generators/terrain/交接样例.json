@@ -1,0 +1,23 @@
+{
+  "schema": "0.1.0",
+  "id": "hakurei.haiden.study01",
+  "stage": "example",
+  "domain": "surface",
+  "site": "hakurei",
+  "anchor_m": [4980,620,262],
+  "yaw_deg": 0,
+  "root_scale": [1,1,1],
+  "unit": "m",
+  "front_local": [0,-1,0],
+  "floor_local_z_m": 0.6,
+  "footprint_xy_m": [[-3.64,0],[3.64,0],[3.64,7.28],[-3.64,7.28]],
+  "foundation_clear_xy_m": [[-5.6,-2.8],[5.6,-2.8],[5.6,9.8],[-5.6,9.8]],
+  "sockets": [
+    {"id":"front","kind":"threshold","local_m":[0,0,0.6],"normal":[0,-1,0],"clear_m":[1.82,2.05]},
+    {"id":"apron","kind":"ground","local_m":[0,-2.48,0],"normal":[0,-1,0],"clear_m":[2.72,3.45]}
+  ],
+  "stairs": {"from":"apron","to":"front","risers":4,"rise_m":0.15,"run_m":0.32,"width_m":2.72},
+  "sources":["https://thwiki.cc/东方求闻史纪/博丽神社","https://thwiki.cc/博丽神社#结构与造型"],
+  "design_decisions":["主体朝南，尺寸为试景初值。朝向与村落高差均可随地形修订。","门槛中心是定位基准。实际通行需避开中央赛钱箱，取两侧开放间。"],
+  "exceptions":[]
+}

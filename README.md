@@ -37,6 +37,41 @@ python Tools/scenes.py verify W22
 
 下载前可先查看[地点目录](Scenes/README.md)。需要跨平台校验时，[清单](Scenes/index.json)中同时提供压缩包与工程文件的 SHA-256。
 
+## 从源码开始
+
+### 地形与建筑
+
+从仓库根目录运行下列命令。建模示例只用 Python 标准库，输出文件名需要尚未被占用。导出的 OBJ 保存几何和材质分组，完整灯光与材质请看 W22 工程。
+
+```sh
+python -m unittest discover -s Generators/terrain -p test_world.py
+python Generators/torifune/export.py shrine shrine.obj
+python Generators/torifune/export.py fig fig.obj
+```
+
+- [地形试验](Generators/terrain/terrain.py)展示河岸、高差、采样和相邻区块的接边。控制点来自早期地理草案，各地的最终造型以发布的场景为准。
+- [天鸟船神社](Generators/torifune/w22_shrine.py)用木构、灯笼和编绳展示程序化建模。[绞榕](Generators/torifune/w22_grove.py)由树干、悬根和叶簇实例构成。这两个例子可以独立运行，保留了模型中使用的空间尺度。
+
+### 《花落之前》镜头
+
+[剪辑表](Cinematic/cut.py)包含 76 个镜头，按每秒 24 帧计算，正片共 4,800 帧。相机运动、焦点和部分动态效果见 [Cinematic](Cinematic/)。音轨和成片单独管理。
+
+将 W22 解压到 `Scenes/`，从仓库根目录执行下列命令。它在内存里设置第 64 镜的第 40 号帧，帧号从 0 开始。默认不出图，添加 `--render` 才会用两个 CPU 线程生成一张 1280 × 576 的 PNG，保存到 `Cinematic/output/`。
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Cinematic/frame.py -- 64 40
+```
+
+20–22、43–44、51、66 号镜头使用历史版本或单独装配的镜水回廊。剪辑表保留了原始运镜设计，首版不含这 7 镜所需的场景文件。单帧示例使用预览参数，结果与最终调色成片会有差别。
+
+### 天游查看器
+
+[Engine](Engine/)收录 Direct3D 11 查看器的运行时 C++17 源码和 HLSL 着色器。建筑与植被的实时分层、门内门外两侧的画面、地面接触和行走逻辑都可以在这里阅读。
+
+在 64 位 Windows 上准备 Python 3.11 或以上版本，将 Zig 0.14.1 加入 PATH。在仓库根目录运行 `python Engine/build.py`，也可以传入 `--zig` 指定程序位置。编译产物在 `Engine/bin/` 和 `Engine/shaders/`。
+
+**这个源码快照无法直接启动全图漫游。** 查看器运行时还需要预计算的 `data/` 和 `取景簿/`，两者未随首版分发。编辑或渲染单个区域只需要该区域的 Blender 工程。
+
 ## 关于本作
 
 这是东方 Project 的非官方同人作品。原作 ZUN、上海爱丽丝幻乐团。本版用于私有协作，开放许可尚未确定。请参阅[素材与许可](NOTICE.md)。

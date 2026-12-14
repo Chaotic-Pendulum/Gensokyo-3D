@@ -61,6 +61,17 @@
 | 12 | [水系道路与跨区衔接](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/12-Terrain-Junctions.zip) | 319.3 | 21 | 0 |
 | basin | [林下手水钵](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/basin-Chozubachi.zip) | 173.3 | 15 | 0 |
 
+## 批量下载
+
+已在 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 登录且有仓库访问权限时，可以按文件名批量下载。下例只取人里、东麓和神社。删除或改动已有文件前，请另存自己的修改版本。
+
+```sh
+gh release download v0.1.0 -R Chaotic-Pendulum/Gensokyo-3D -p "02-*.zip" -p "13-*.zip" -p "01-*.zip" -D archives --skip-existing
+python Tools/scenes.py verify 02 13 01 --archives archives
+```
+
+把三个 `-p` 参数换成 `-p "*.zip"` 可取全部 35 个模型包。压缩包和解压后的模型同时保留约需 12 GiB 空间。
+
 ## 本地核对
 
 下载后将整个 ZIP 解压至本目录，保留每个地点自己的子目录。可用 Python 3.11 以上版本验证文件。示例命令从仓库根目录执行。

@@ -1,0 +1,95 @@
+{
+  "version": "0.1.0",
+  "state": "proposed",
+  "policy": {
+    "reference_style":"A",
+    "shared":["metric scale","right-handed export frame","connectors on accepted boundaries"],
+    "illustrative_only":["architecture","body sizes","material budgets","site positions","study cameras","terrain height sketches"],
+    "local_design":"Research original material, then design independently. Register the completed local composition before integration."
+  },
+  "coordinates": {
+    "length_unit": "m",
+    "blender_unit_m": 1.0,
+    "handedness": "right",
+    "axis": ["east", "north", "up"],
+    "origin": "surface.village",
+    "heading": "record front_local, conventionally -Y. Positive yaw is counterclockwise from above",
+    "transform": "P_world = anchor + R_z(yaw_deg) * P_local",
+    "surface_datum": "人类村落中心路面，不代表海平面"
+  },
+  "grid": {
+    "span_m": 256,
+    "sector_tiles": 8,
+    "lod_spacing_m": [0.5, 1, 2, 4, 8, 16],
+    "normal_step_m": 0.5,
+    "snap_m": 0.001,
+    "world_seed": "gensokyo.01",
+    "seed_algorithm": "BLAKE2b-64 per namespace, little endian",
+    "index_rule": "floor, west and south inclusive"
+  },
+  "tolerance": {
+    "join_m": 0.001,
+    "threshold_m": 0.005,
+    "normal_deg": 0.1,
+    "camera_m": 0.01,
+    "camera_deg": 0.1,
+    "lens_mm": 0.05,
+    "scale": 0.00001
+  },
+  "body": {
+    "heights_m": [1.50,1.70,1.90],
+    "reference_height_m": 1.70,
+    "eye_m": 1.60,
+    "eye_seated_m": 1.16,
+    "walk_speed_mps": 1.4,
+    "slow_walk_mps": 1.2,
+    "walk_test": {"height_m": 1.9, "radius_m": 0.29, "step_m": 0.18}
+  },
+  "architecture": {
+    "japanese_module_m": 1.82,
+    "half_m": 0.91,
+    "fine_m": 0.455,
+    "opening_clear_m": [0.90,2.05],
+    "veranda_height_m": 0.60,
+    "step_rise_run_m": [0.15,0.32],
+    "reference_dimensions_m": {
+      "tatami": [1.82,0.91,0.055],
+      "stool_height": 0.43,
+      "low_table_height": 0.34,
+      "worktop_height": 0.85,
+      "teacup_diameter": 0.078,
+      "post_side": 0.15,
+      "common_roof_tile_exposure": 0.235,
+      "path_forest": 1.15,
+      "path_approach": 3.2,
+      "lane": 2.8,
+      "street": 5.4,
+      "torii_height": 5.2,
+      "stone_lantern_height": 1.65
+    }
+  },
+  "materials": {
+    "texels_per_m": {"hero":2048,"walk":1024,"background":256,"terrain_base":64},
+    "repeat_unit": "m",
+    "color": "sRGB",
+    "data": "Non-Color",
+    "normal": "tangent +Y",
+    "roughness": "0 smooth / 1 rough"
+  },
+  "submission": {
+    "resolution_min": [1920,1080],
+    "aspect": [16,9],
+    "color_space": "sRGB",
+    "fps": 24,
+    "focus": "architecture",
+    "directories": ["A_写实电影","B_手绘映画","C_赛璐璐"]
+  },
+  "domains": [
+    {"id":"surface","name":"地表","origin":"village"},
+    {"id":"underground","name":"地底与旧都","origin":"local"},
+    {"id":"netherworld","name":"冥界","origin":"local"},
+    {"id":"heaven","name":"天界","origin":"local"},
+    {"id":"higan","name":"三途河与彼岸","origin":"local"},
+    {"id":"elsewhere","name":"其他独立空间","origin":"per-scene"}
+  ]
+}

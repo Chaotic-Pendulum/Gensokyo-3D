@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "id": "hakurei.haiden.study01",
+  "units": "m",
+  "axis": {"x": "east", "y": "north", "z": "up"},
+  "local_origin": "拜殿正面中央柱线的地面投影。神社朝南，正面朝 -Y",
+  "wall_front_y": 0,
+  "wall_width": 7.28,
+  "wall_depth": 7.28,
+  "module": 1.82,
+  "veranda_front_y": -1.2,
+  "veranda_top_z": 0.6,
+  "steps": {"count": 4, "rise": 0.15, "run": 0.32, "width": 2.72},
+  "roof": {"eaves_width": 10.6, "eaves_height": 3.45, "ridge_height": 6.65, "style":"入母屋瓦顶，正面千鸟破风与唐破风，屋面尺寸可微调"},
+  "offering_box": {"bottom_center": [0,-0.72,0.6], "size": [1.24,0.62,0.82]},
+  "reference_person": {"height":1.7,"eye":1.6},
+  "cameras": {
+    "main": {"from":[3.2,-13.6,1.6],"to":[0,0.4,2.65],"focal_mm":36,"sensor_width_mm":36,"ratio":[16,9]},
+    "detail": {"from":[1.62,-3.55,1.6],"to":[0,-0.7,1.64],"focal_mm":47,"sensor_width_mm":36,"ratio":[16,9]}
+  },
+  "time": "晚春，傍晚前，主光从画面左前方的西南侧来，树隙斜光。允许不同的美术处理",
+  "deliverables": ["main.png","detail.png","scene.blend","README.md"]
+}
