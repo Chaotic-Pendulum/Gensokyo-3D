@@ -8,6 +8,7 @@
 #include <gdiplus.h>
 #include <shellapi.h>
 #include <windowsx.h>
+#include <imm.h>
 namespace g {
 void bakeVolumes(Renderer&,const string&,int,int,bool);
 struct Args{
@@ -61,6 +62,9 @@ struct Application{
     POINT mouse{};
     double noteTime=0,lastUi=0,travelStart=0;
     int pending=-1;
+    // After entering a place the screen stays covered until the view is complete,
+    // so streamed pages never appear piece by piece.
+    double settleStart=-1,presentSince=-1;int settleFrames=0;
     int tracked=-1;
     double lastJump=-10,headingNotice=0;
     int pendingEdge=-1;
@@ -149,7 +153,7 @@ struct Application{
             SetWindowLongPtrW(w,GWLP_USERDATA,(LONG_PTR)a);a->window=w;
         }
         if(a&&!a->ready&&!a->testing&&m==WM_PAINT){a->splash(w);return 0;}
-        if(a&&a->ready&&!a->testing)return a->event(w,m,p,l);
+        if(a&&a->ready&&!a->testing){a->imeFollow(a->renderer.state.directory);return a->event(w,m,p,l);}
         if(a&&m==WM_CLOSE){a->running=false;return 0;}
         if(m==WM_ERASEBKGND)return 1;
         return DefWindowProcW(w,m,p,l);
@@ -199,6 +203,15 @@ struct Application{
         window=CreateWindowExW(testing?WS_EX_NOACTIVATE:0,wc.lpszClassName,L"幻想乡　·　天游",style,x,y,r.right-r.left,r.bottom-r.top,
                   nullptr,nullptr,module,this);
         check(window!=nullptr,"Create window");
+        ImmAssociateContextEx(window,nullptr,0);
+    }
+    // Keys steer the camera, so the input method stays off; it is enabled only
+    // while the place directory search is open and takes typed text.
+    bool imeOn=false;
+    void imeFollow(bool want){
+        if(imeOn==want)return;
+        imeOn=want;
+        ImmAssociateContextEx(window,nullptr,imeOn?IACE_DEFAULT:0);
     }
     bool pointerLook=false,rawAllowed=false;
     void turnPointer(bool enabled){
@@ -214,7 +227,7 @@ struct Application{
         if(!renderer.available(k)){notify(L"这个地点的资源尚未就绪");return;}
         if(push)remember();stopLocal();
         if(renderer.primary>=0){saved[renderer.primary]=camera;have[renderer.primary]=true;}
-        pending=k;pendCam=c;travelStart=now();road=-1;photo=-1;tracked=-1;pendingEdge=-1;renderer.preferredDoor=-1;
+        pending=k;pendCam=c;travelStart=now();settleStart=-1;road=-1;photo=-1;tracked=-1;pendingEdge=-1;renderer.preferredDoor=-1;
         auto& r=renderer.state;
         r.menu=false;r.help=false;r.busy=true;r.selection=k;r.notice=nav.sites[k].name;r.load=0;
         renderer.storage.prefetch(*renderer.storage.refs[k]);renderer.storage.submit();
@@ -399,21 +412,47 @@ struct Application{
         c.pitch=clamp(asinf(clamp(unit(forward).z,-1.f,1.f))+.045f,-.62f,.66f);
         return c;
     }
+    void reveal(){
+        auto& state=renderer.state;
+        state.busy=false;state.load=1.f;settleStart=-1;settleFrames=0;dirty=true;
+        if(welcome&&!testing&&road<0){notify(L"Tab  舆图　·　WASD  飞行　·　T  落地　·　K  取景簿　·　H  手引",6.);welcome=false;}
+        else notify(road>=0?nav.roads[road].name+L"     X 自由飞行":L"",1.7);
+    }
+    // Called after each rendered frame while the cover is up: the view plan of that
+    // frame tells whether every visible shape is drawn at its intended detail.
+    void settleView(){
+        if(settleStart<0)return;
+        auto& r=renderer;auto& plan=r.viewPlan;
+        double t=now(),waited=t-settleStart;
+        // missing: a visible shape has no resident page yet and would pop in.
+        // deferred: a coarser page stands in while the finer one streams. Missing pages
+        // load first, then the stand-ins clear within a second or two; a few far
+        // refinements may continue on small GPUs and do not hold the cover.
+        bool present=plan.missing==0;
+        if(!present)presentSince=-1;else if(presentSince<0)presentSince=t;
+        bool fine=present&&plan.deferred<=max<u64>(400,plan.instances/50)&&r.undergrowth.settled();
+        settleFrames=fine?settleFrames+1:0;
+        float target=present?.9f+.08f*float(min(1.,(t-presentSince)/3.)):.62f+.28f*float(min(1.,waited/14.));
+        r.state.load=max(r.state.load,target);
+        if((fine&&settleFrames>=8)||(present&&t-presentSince>3.)||waited>20.){
+            logline("Settled ",r.storage.refs[r.primary]->name," in ",waited," s deferred ",plan.deferred," missing ",plan.missing," of ",plan.instances);
+            reveal();
+        }else if(t-lastUi>.12)dirty=true;
+    }
     void updateFlight(float dt){
         auto& state=renderer.state;
         float rate=rates[speed]*(key[VK_SHIFT]?3.f:1.f);state.speed=rate;
         if(pending>=0){
             auto& z=*renderer.storage.refs[pending];
-            state.load=float(z.loadedPins)/max(1u,z.pinnedCount);
+            state.load=.62f*float(z.loadedPins)/max(1u,z.pinnedCount);
             if(renderer.loaded(pending)||now()-travelStart>7.0){
                 renderer.enter(pending,true);
-                camera=pendCam;state.busy=false;state.load=1.f;pending=-1;
-                if(welcome&&!testing&&road<0){notify(L"Tab  舆图　·　WASD  飞行　·　T  落地　·　K  取景簿　·　H  手引",6.);welcome=false;}
-                else notify(road>=0?nav.roads[road].name+L"     X 自由飞行":L"",1.7);
+                camera=pendCam;state.load=.62f;pending=-1;
+                settleStart=now();presentSince=-1;settleFrames=0;dirty=true;
             }else if(now()-lastUi>.12)dirty=true;
         }
         if(noteTime>0&&now()>noteTime&&pending<0){noteTime=0;state.notice.clear();dirty=true;}
-        if(pending>=0||state.menu||state.help||state.directory)return;
+        if(pending>=0||settleStart>=0||state.menu||state.help||state.directory)return;
         if(lastAuto!=renderer.primary){
             lastAuto=renderer.primary;
             if(tracked>=0)markGoal(tracked);
@@ -571,6 +610,7 @@ struct Application{
             double overlay=1000.*(now()-panel);
             renderer.follow=road>=0&&pending<0?nav.tracks[road].atZone(along):passageZone;
             renderer.render(camera,dt);
+            settleView();
             if(shot){
                 display.snap(photoName(false));shot=false;notify(L"已保存到取景目录");
             }
@@ -607,7 +647,7 @@ struct Application{
         check(output.parent_path()==cacheDir,"invalid capture directory");
         fs::create_directories(output);
         journal.open(output/"run.log",ios::binary|ios::trunc);
-        logline("Skywalk 1.1");init();
+        logline("Skywalk 1.1.2 (resources 1.1.1)");init();
         if(testing&&args.has(L"--bake"))bakeVolumes(renderer,utf8(args.get(L"--sites",L"")),args.number(L"--directions",40),args.number(L"--map-size",2048),args.has(L"--replace"));
         else if(testing&&args.has(L"--gates-test"))doorAudit();
         else if(testing&&args.has(L"--catalogue"))catalogueAudit(false);

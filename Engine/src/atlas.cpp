@@ -791,6 +791,17 @@ void menu(Store& store,const State& s,U* pixels,float scale,vector<Hit>& hits){
 }
 
 void flying(Store& store,const State& s,U* pixels,float z){
+    if(s.busy){
+        // An opaque cover hides the world until every visible shape has arrived.
+        Canvas c(s.w,s.h,pixels,z);
+        float W=float(s.w)/z,H=float(s.h)/z;
+        c.wash({0,0,W,H},0x0c1e27,255,0x061117,255,90);
+        const auto* place=at(s,s.selection);
+        wstring name=!s.notice.empty()?s.notice:place?title(*place):L"幻想乡";
+        emblem(c,{W*.5f,H*.5f-58},15,gold);
+        c.text(name,{0,H*.5f-34,W,54},30,paper,middle,Heading);
+        c.line(W*.5f-90,H*.5f+28,W*.5f+90,H*.5f+28,gold,90);
+    }
     int dir=bearing(s.yaw);
     auto current=at(s,s.current);
     wstring name=current?title(*current):L"幻想乡";

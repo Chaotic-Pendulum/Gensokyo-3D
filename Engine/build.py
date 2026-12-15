@@ -9,7 +9,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 LIBRARIES = (
     'd3d11', 'd3dcompiler_47', 'dxgi', 'gdi32', 'gdiplus', 'ole32', 'windowscodecs',
-    'shell32', 'user32', 'dxguid', 'winmm', 'oleaut32', 'shlwapi', 'uuid', 'cabinet', 'bcrypt', 'comdlg32'
+    'shell32', 'user32', 'dxguid', 'winmm', 'oleaut32', 'shlwapi', 'uuid', 'cabinet', 'bcrypt', 'comdlg32', 'imm32'
 )
 
 
