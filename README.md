@@ -1,81 +1,135 @@
+<div align="center">
+
+<a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0"><img src="Gallery/banner.jpg" width="100%" alt="幻想乡 3D · Gensokyo：黄昏的博丽神社鸟居"></a>
+
 # 幻想乡 3D　·　Gensokyo
 
-**[下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　·　[首次启动与按键](Engine/README.md)　·　[完整资源包](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)
+**用 [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) 写代码、程序化建出来的整个东方幻想乡。可以飞进去逛，也可以拿走 Blender 工程。**
 
-双击 Play-Gensokyo.exe，选择“准备并进入”。首次通过已登录 GitHub 的默认浏览器下载约 10.6 GiB 资源，之后可离线进入。Windows 10 / 11 x64，建议预留 37 GiB。下载和游玩均不需要 Blender。
+*The whole of Touhou's Gensokyo, procedurally built in Blender with code written by GPT-6.3 Astra. Fly through it, or take the scenes apart.*
 
-沿着林间的石阶上博丽神社，推开社务所的门。再远一些，鸟船遗迹的温室里，树根已经长过了气闸。
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Blender 5.2.1](https://img.shields.io/badge/Blender-5.2.1-orange)
+![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6)
+[![Made with GPT-6.3 Astra](https://img.shields.io/badge/Made_with-GPT--6.3_Astra-10A37F)](#怎么做出来的)
+[![Stars](https://img.shields.io/github/stars/Chaotic-Pendulum/Gensokyo-3D?style=social)](https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers)
 
-[按地点下载工程](Scenes/README.md)　·　[发行附件](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/v0.1.0)　·　[素材与许可](NOTICE.md)
+**[▶ 看 3 分钟短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　·　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　·　**[🗺 按地点下载工程](Scenes/README.md)**
 
-![鸟船遗迹，树根与气闸之间的天鸟船神社](Gallery/greenhouse.png)
+[选一个入口](#选一个入口) · [里面有什么](#里面有什么) · [怎么做出来的](#怎么做出来的) · [现在的状态](#现在的状态) · [挑错和参与](#挑错和参与) · [English](#english)
 
-*W22　鸟船遗迹　·　`w22_green`，Cycles 原生渲染*
+<sub>⭐ 觉得有意思就点个 Star，让更多东方众和做 3D 的人看到。新场景和版本更新也会出现在你的 GitHub 动态里。</sub>
 
-## 先看一处
+![《花落之前》片段：神社、人里、红魔馆图书馆、辉针城、月之都](Gallery/tour.gif)
 
-| 推荐起点 | 适合观察 | 下载 |
-|:--|:--|--:|
-| 鸟船遗迹 | 温室、轨道结构、空中神社 | [29.6 MiB](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) |
-| 博丽神社 | 七开间拜殿、木构与室内尺度 | [203.3 MiB](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/01-Hakurei-Shrine.zip) |
-| 妖怪之山 | 峡谷、落水与深山远景 | [631.5 MiB](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/04-Youkai-Mountain.zip) |
+</div>
 
-用 **Blender 5.2.1** 打开 ZIP 中的 `.blend`，先用实体模式看空间关系。按小键盘 0 进入当前相机，再按 F12 渲染。查看场景无需启用内嵌脚本。
+33 处区域连成一张地图：博丽神社、人间之里、红魔馆、妖怪之山、永远亭、地灵殿、白玉楼，一直到月之都和旧作魔界。2,863 处房间和设施可以走进去，异界之间靠 25 对结界往来。
 
-工程统一采用米制，Z 轴向上。首版有 **27 组主景、5 段衔接地形、2 个辅助工程和 1 个近景**。各区分别保存，总计约 5.80 GiB，可按需下载。[导航数据](Scenes/navigation.json)收录 2,863 处房间与设施的入口和室内点。
+这个仓库给三类人：
 
-![博丽神社社务所，纸灯照亮摊开的登记簿](Gallery/office.png)
+- **东方爱好者**：想在幻想乡里走一圈，看看自己喜欢的地方建成什么样。
+- **Blender 和场景美术**：想拆一个完整的大场景，看程序化建模怎么组织 35 个工程。
+- **关心 AI 做内容的人**：想看 GPT-6.3 Astra 写的代码能把一个 3D 世界做到什么程度。
 
-*01　博丽神社　·　`office`，Cycles 原生渲染*
+## 选一个入口
 
-## 下载与核对
+| 你想 | 怎么做 | 需要 | 大约用时 |
+|:--|:--|:--|:--|
+| **先看看效果** | 下载 [单文件 4K 短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（435 MB，HEVC） | 能播 HEVC 的手机或电脑 | 3 分 20 秒 |
+| **在幻想乡里飞** | 下载 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)，双击选 **准备并进入** | Windows 10/11 x64、DX11 显卡、37 GiB 空间 | 首次下载 10.6 GiB 资源，之后离线进入 |
+| **打开 Blender 工程** | 下载 [W22 鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip)（29.6 MiB），解压后打开 `.blend` | Blender 5.2.1 | 5 分钟 |
 
-Git 保存源代码、资源清单、导航资料和预览图。Blender 模型随 [v0.1.0](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/v0.1.0) 单独分发。GitHub 的 **Source code** 压缩包不包含模型，克隆仓库无需 Git LFS。
+### 漫游版第一段路
 
-将附件完整解压至 `Scenes/`。下例核对鸟船遗迹，需 Python 3.11 或以上版本。
+进游戏后在博丽神社。按 **J** 回到主机位，**Tab** 打开舆图选人间之里，再按 **1** 沿东麓山道飞回神社。
+
+| 操作 | 按键 |
+|:--|:--|
+| 环视、移动 | 按住鼠标拖动、W A S D |
+| 上升、下降、加速 | 空格、Q、Shift |
+| 飞行 / 步行 | T |
+| 舆图、机位、门牌 | Tab、K、L |
+| 找结界、穿越 | N、B，然后向前飞 |
+| 画质、帮助 | F、H |
+
+电脑吃力时可以用 `./Play-Gensokyo.exe --quality 1 --fps 30` 启动。完整按键、修复和离线拷贝见 [Engine/README](Engine/README.md)。
+
+### Blender 工程第一眼
+
+用实体模式先看空间关系，按小键盘 **0** 进当前相机，**F12** 渲染。浏览模型不需要启用内嵌脚本。工程统一用米制，Z 轴向上。想看一条完整的地面路线，可以一起下载 02 人类村落、13 东麓山道和 01 博丽神社。
+
+## 里面有什么
+
+![《花落之前》里的 40 个画面](Gallery/mosaic.jpg)
+
+| 内容 | 规模 |
+|:--|:--|
+| Blender 工程 | 27 组主景 + 5 段衔接地形 + 2 个辅助工程 + 1 个近景，共 35 个，5.80 GiB，[逐个下载](Scenes/README.md) |
+| 实时漫游版 | 33 处区域连续飞行和步行，25 对结界，2,863 处房间与设施，动态光影 |
+| 短片《花落之前》 | 76 个镜头，4,800 帧，3840 × 1728，24 帧/秒，[剪辑表](Cinematic/cut.py)可复现单帧 |
+| 源码 | [程序化建模](Generators/)、[实时引擎](Engine/)、[镜头脚本](Cinematic/)、[校验工具](Tools/) |
+
+<table>
+<tr>
+<td width="50%"><img src="Gallery/greenhouse.png" alt="鸟船遗迹，树根与气闸之间的天鸟船神社"><br><b>W22　鸟船遗迹</b>　·　温室里，树根已经长过了气闸</td>
+<td width="50%"><img src="Gallery/office.png" alt="博丽神社社务所，纸灯照亮摊开的登记簿"><br><b>01　博丽神社</b>　·　推开社务所的门，登记簿还摊着</td>
+</tr>
+</table>
+
+## 怎么做出来的
+
+先用 AI 生成了几张概念图定下各处的样子，之后的建模脚本、实时引擎和 76 个镜头全部由 GPT-6.3 Astra 编写。场景用程序化建模生成，材质用的是 [Poly Haven](https://polyhaven.com/) 的 CC0 素材，没有手工建模。
+
+想看代码怎么长成场景，可以从这两个小例子开始，只用 Python 标准库：
 
 ```sh
-python Tools/scenes.py list W22
-python Tools/scenes.py verify W22
+python Generators/torifune/export.py shrine shrine.obj   # 天鸟船神社：木构、灯笼、编绳
+python Generators/torifune/export.py fig fig.obj         # 绞榕：树干、悬根、叶簇
 ```
 
-下载前可先查看[地点目录](Scenes/README.md)。需要跨平台校验时，[清单](Scenes/index.json)中同时提供压缩包与工程文件的 SHA-256。
+更多：[地形试验](Generators/terrain/terrain.py)　·　[渲染《花落之前》任意一帧](Cinematic/)　·　[编译漫游版](Engine/README.md#开发说明)
 
-## 从源码开始
+## 现在的状态
 
-### 地形与建筑
+这是首个公开版本，还有不少粗糙的地方：
 
-从仓库根目录运行下列命令。建模示例只用 Python 标准库，输出文件名需要尚未被占用。导出的 OBJ 保存几何和材质分组，完整灯光与材质请看 W22 工程。
+- 地理和建筑是团队自己的取舍，不能当原作考据结论用，和原作对不上的地方欢迎指出。
+- 短片里 7 个镜头（20–22、43–44、51、66）用的镜水回廊等场景依赖旧工程，没有放进 v0.1.0 的工程包。镜水回廊在漫游版里可以走到。
+- 漫游版只有 Windows 版，界面是中文。大场景的进入速度和帧率取决于显卡、内存与硬盘。
 
-```sh
-python -m unittest discover -s Generators/terrain -p test_world.py
-python Generators/torifune/export.py shrine shrine.obj
-python Generators/torifune/export.py fig fig.obj
-```
+## 挑错和参与
 
-- [地形试验](Generators/terrain/terrain.py)展示河岸、高差、采样和相邻区块的接边。控制点来自早期地理草案，各地的最终造型以发布的场景为准。
-- [天鸟船神社](Generators/torifune/w22_shrine.py)用木构、灯笼和编绳展示程序化建模。[绞榕](Generators/torifune/w22_grove.py)由树干、悬根和叶簇实例构成。这两个例子可以独立运行，保留了模型中使用的空间尺度。
+- **挑错**：哪处位置、尺度、建筑和原作对不上，[开一个 issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new)，附上截图和出处。
+- **报 bug**：漫游版闪退、卡顿、资源校验失败，请写上显卡、系统和 `--repair` 的输出。
+- **改进**：代码改动直接提 Pull Request。
 
-### 《花落之前》镜头
+## 许可与声明
 
-[剪辑表](Cinematic/cut.py)包含 76 个镜头，按每秒 24 帧计算，正片共 4,800 帧。相机运动、焦点和部分动态效果见 [Cinematic](Cinematic/)。音轨和成片单独管理。
+- 本仓库的代码和团队原创内容以 [MIT 许可](LICENSE) 开放。
+- 东方 Project 的角色、地名和世界观归 ZUN、上海爱丽丝幻乐团所有。本作是非官方同人作品，二次使用请同时遵守[东方 Project 二次创作指南](https://touhou-project.news/guideline/)。
+- Poly Haven 材质为 CC0，嵌入字体为 SIL OFL 1.1，短片音乐与音效的来源和授权见[短片发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)。逐项说明见 [NOTICE](NOTICE.md)。
 
-将 W22 解压到 `Scenes/`，从仓库根目录执行下列命令。它在内存里设置第 64 镜的第 40 号帧，帧号从 0 开始。默认不出图，添加 `--render` 才会用两个 CPU 线程生成一张 1280 × 576 的 PNG，保存到 `Cinematic/output/`。
+由 [混沌摆科技 Chaotic Pendulum](https://github.com/Chaotic-Pendulum) 制作。
 
-```sh
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Cinematic/frame.py -- 64 40
-```
+---
 
-20–22、43–44、51、66 号镜头使用历史版本或单独装配的镜水回廊。剪辑表保留了原始运镜设计，首版不含这 7 镜所需的场景文件。单帧示例使用预览参数，结果与最终调色成片会有差别。
+<a id="english"></a>
 
-### 天游实时漫游
+## English
 
-从博丽神社出发，在 33 处区域自由飞行和步行。按 Tab 选地点，T 落地，K 切换机位，L 查看房间，N 和 B 可找到结界。地表和地下道路连续，异界通过 25 对结界互通。
+**Gensokyo 3D** is an unofficial Touhou Project fan work: 33 connected regions of Gensokyo, from the Hakurei Shrine and the Human Village to the Scarlet Devil Mansion, the Youkai Mountain, the Former Hell and the Lunar Capital. 2,863 rooms and facilities can be entered, and the other realms are linked through 25 pairs of barriers.
 
-[Windows 漫游版与 8 个独立资源包](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)包含运行所需的预计算数据，和 Blender 工程分开发行。安装、离线复制、修复与编译说明见 [Engine](Engine/README.md)。
+We sketched a few AI concept images first. After that, every modelling script, the real-time engine and all 76 film shots were written by [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/). Scenes are generated procedurally with CC0 materials from Poly Haven. Nothing was modelled by hand.
 
-## 关于本作
+| I want to | Do this | Needs |
+|:--|:--|:--|
+| See it | Watch the [3:20 4K short film](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4) (435 MB, HEVC) | Any HEVC-capable player |
+| Fly around | Run [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe) and click the first button. It fetches 10.6 GiB once, then runs offline | Windows 10/11 x64, D3D11 GPU, 37 GiB free |
+| Open a scene | Start with [W22 Trojan Green Asteroid](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) (29.6 MiB). All 35 projects are listed in [Scenes](Scenes/README.md) | Blender 5.2.1, metres, Z up |
 
-这是东方 Project 的非官方同人作品。原作 ZUN、上海爱丽丝幻乐团。本版用于私有协作，开放许可尚未确定。请参阅[素材与许可](NOTICE.md)。
+Controls: drag to look, WASD to move, Space / Q up and down, T to land, Tab for the map, H for help. The in-game UI is in Chinese.
 
-*An unofficial Touhou Project fan work. Each of the 35 Blender projects is available separately through [Releases](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/v0.1.0). Use Blender 5.2.1. One unit equals one metre, Z up.*
+This is a first public release. The layout of Gensokyo is our own interpretation, so some places will not match canon. Found one, or a crash? [Open an issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new). If you like it, a ⭐ helps others find it.
+
+Code and original team content are released under the [MIT License](LICENSE). Touhou Project characters, places and setting belong to ZUN / Team Shanghai Alice; please also follow the [Touhou derivative work guidelines](https://touhou-project.news/guideline/). Third-party assets are listed in [NOTICE](NOTICE.md).

@@ -4,7 +4,7 @@
 
 ## 使用范围
 
-当前版本用于私有协作和技术审阅。项目尚未选定整体开放许可，仓库的可读权限不代表可以对外发布或商用。若对外发布，需要按内容分别确认美术资产、脚本、引擎与外部组件的权利和许可，并遵守[东方 Project 二次创作指南](https://touhou-project.news/guideline/)。
+本仓库的代码与创作团队的原创内容按 [MIT 许可](LICENSE) 开放。MIT 只覆盖团队自己拥有权利的部分。东方 Project 的角色、地名、设定与原曲归 ZUN、上海爱丽丝幻乐团及相应权利人，二次使用请同时遵守[东方 Project 二次创作指南](https://touhou-project.news/guideline/)。下文列出的第三方素材按各自许可使用。
 
 Blender 的工程输出与调用 Blender Python API 的脚本有不同许可要求，详见 [Blender FAQ](https://www.blender.org/support/faq/)。此版本不包含 Blender 本体、原作游戏文件、原曲录音、同人乐谱和宣传片音频。
 
