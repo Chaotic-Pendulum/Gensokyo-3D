@@ -1,12 +1,10 @@
 <div align="center">
 
-<a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0"><img src="Gallery/banner.jpg" width="100%" alt="幻想乡 3D · Gensokyo：黄昏的博丽神社鸟居"></a>
+<a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0"><img src="Gallery/banner.jpg" width="100%" alt="幻想乡 3D · Gensokyo"></a>
 
-# 幻想乡 3D　·　Gensokyo
+<br>
 
 **用 [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) 写代码、程序化建出来的整个东方幻想乡。可以飞进去逛，也可以拿走 Blender 工程。**
-
-*The whole of Touhou's Gensokyo, procedurally built in Blender with code written by GPT-6.3 Astra. Fly through it, or take the scenes apart.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Blender 5.2.1](https://img.shields.io/badge/Blender-5.2.1-orange)
@@ -18,15 +16,11 @@
 [![B站 ClayChallen](https://img.shields.io/badge/B%E7%AB%99-ClayChallen-00A1D6?logo=bilibili&logoColor=white)](https://space.bilibili.com/3546794365553243)
 [![小红书](https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E5%85%B3%E6%B3%A8-FF2442?logo=xiaohongshu&logoColor=white)](https://www.xiaohongshu.com/user/profile/69aba098000000003402d1c5)
 
-**[▶ 看 3 分钟短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　·　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　·　**[🗺 按地点下载工程](Scenes/README.md)**
-
-[选一个入口](#选一个入口) · [里面有什么](#里面有什么) · [怎么做出来的](#怎么做出来的) · [现在的状态](#现在的状态) · [挑错和参与](#挑错和参与) · [English](#english)
-
-<sub>⭐ 觉得有意思就点个 Star，让更多东方众和做 3D 的人看到。新场景和版本更新也会出现在你的 GitHub 动态里。制作过程在上面的 X、B站和小红书更新。</sub>
-
-![《花落之前》片段：神社、人里、红魔馆图书馆、辉针城、月之都](Gallery/tour.gif)
+**[▶ 看 3 分钟短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　｜　**[🗺 按地点下载工程](Scenes/README.md)**　｜　**[English](#english)**
 
 </div>
+
+<!-- VIDEO -->
 
 33 处区域连成一张地图：博丽神社、人间之里、红魔馆、妖怪之山、永远亭、地灵殿、白玉楼，一直到月之都和旧作魔界。2,863 处房间和设施可以走进去，异界之间靠 25 对结界往来。
 
@@ -65,7 +59,18 @@
 
 ## 里面有什么
 
-![《花落之前》里的 40 个画面](Gallery/mosaic.jpg)
+<table>
+<tr>
+<td width="33%" align="center"><img src="Gallery/01-hakurei.jpg" alt="01 博丽神社"><br><sub>01　博丽神社</sub></td>
+<td width="33%" align="center"><img src="Gallery/02-village.jpg" alt="02 人间之里"><br><sub>02　人间之里</sub></td>
+<td width="33%" align="center"><img src="Gallery/03-library.jpg" alt="03 红魔馆大图书馆"><br><sub>03　红魔馆大图书馆</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><img src="Gallery/04-mountain.jpg" alt="04 妖怪之山"><br><sub>04　妖怪之山</sub></td>
+<td width="33%" align="center"><img src="Gallery/W11-castle.jpg" alt="W11 辉针城"><br><sub>W11　辉针城</sub></td>
+<td width="33%" align="center"><img src="Gallery/W16-lunar.jpg" alt="W16 月之都"><br><sub>W16　月之都</sub></td>
+</tr>
+</table>
 
 | 内容 | 规模 |
 |:--|:--|
@@ -74,12 +79,6 @@
 | 短片《花落之前》 | 76 个镜头，4,800 帧，3840 × 1728，24 帧/秒，[剪辑表](Cinematic/cut.py)可复现单帧 |
 | 源码 | [程序化建模](Generators/)、[实时引擎](Engine/)、[镜头脚本](Cinematic/)、[校验工具](Tools/) |
 
-<table>
-<tr>
-<td width="50%"><img src="Gallery/greenhouse.png" alt="鸟船遗迹，树根与气闸之间的天鸟船神社"><br><b>W22　鸟船遗迹</b>　·　温室里，树根已经长过了气闸</td>
-<td width="50%"><img src="Gallery/office.png" alt="博丽神社社务所，纸灯照亮摊开的登记簿"><br><b>01　博丽神社</b>　·　推开社务所的门，登记簿还摊着</td>
-</tr>
-</table>
 
 ## 怎么做出来的
 
@@ -107,6 +106,8 @@ python Generators/torifune/export.py fig fig.obj         # 绞榕：树干、悬
 - **挑错**：哪处位置、尺度、建筑和原作对不上，[开一个 issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new)，附上截图和出处。
 - **报 bug**：漫游版闪退、卡顿、资源校验失败，请写上显卡、系统和 `--repair` 的输出。
 - **改进**：代码改动直接提 Pull Request。
+
+⭐ 觉得有意思就点个 Star，让更多东方众和做 3D 的人看到。新场景和版本更新也会出现在你的 GitHub 动态里。
 
 ## 许可与声明
 
