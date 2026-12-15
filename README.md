@@ -26,13 +26,13 @@
 
 <!-- VIDEO -->
 
-## 三种体验方式
+## 下载与使用
 
-| 方式 | 入口 | 环境与体积 |
+| 内容 | 获取入口 | 环境与体积 |
 |:--|:--|:--|
-| **🎬 看 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，76 镜走遍全图；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直播 |
-| **🕹️ 跑 Windows 实时漫游版** | 下载 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)，放进空文件夹双击点 **准备并进入** | Win 10/11 · DX11 显卡 · 首次拉取 10.6 GiB（建议留 37 GiB），之后离线可玩 |
-| **🧱 拆 Blender 场景工程** | 先试最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip)，或点下方任意预览图按处下载 | 29.6 MiB 起 · Blender 5.2.1（米制 / Z 轴向上，无需运行内嵌脚本） |
+| **🎬 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，76 镜走遍全图；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直接播放 |
+| **🕹️ Windows 实时漫游版** | 下载 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)，放进空文件夹双击点 **准备并进入** | Win 10/11 · DX11 显卡 · 首次拉取 10.6 GiB（建议留 37 GiB），之后离线可玩 |
+| **🧱 Blender 场景工程** | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · Blender 5.2.1 打开（米制 / Z 轴向上，可用于渲染或二创） |
 
 <details>
 <summary><b>⌨️ 展开查看：漫游版操作按键 & Blender 打开提示</b></summary>
@@ -170,7 +170,7 @@ Fly from Hakurei Shrine and the Human Village all the way to the Scarlet Devil M
 
 We generated a few concept images early on to settle the look of each area. Every procedural modeling script, the C++ / Direct3D 11 real-time viewer, and all 76 camera rigs for the short film were written by GPT-6.3 Astra, paired with CC0 PBR textures and HDRIs from [Poly Haven](https://polyhaven.com/). Nothing was modeled by hand.
 
-| Way to Explore | Link | Requirements |
+| Download | Link | Requirements |
 |:--|:--|:--|
 | **🎬 Watch the 4K Short Film (3:20)** | Download the [single-file 4K HEVC MP4](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4) (76 shots across Gensokyo; 2.7 GB H.264 split archive on the [release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)) | 435 MB · Any HEVC-capable player |
 | **🕹️ Fly Through It on Windows** | Run [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe) in an empty folder and click **准备并进入** | Win 10/11 x64 · D3D11 GPU · Fetches 10.6 GiB once (~37 GiB free during setup), offline afterwards |
