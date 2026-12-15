@@ -1,0 +1,153 @@
+<div align="center">
+
+<a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0"><img src="Gallery/banner.jpg" width="100%" alt="Gensokyo 3D · 幻想乡 3D"></a>
+
+<br>
+
+### Zero Hand-Modeled Assets · All of Touhou's Gensokyo, Built in 3D by [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+Fly from Hakurei Shrine and the Human Village all the way to the Scarlet Devil Mansion and the Lunar Capital — **33 connected regions**, **2,863 enterable rooms**, **35 Blender projects**, and a real-time Windows explorer, all open-sourced.
+
+<p><b>⭐ Enjoy this project? Click <a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers">Star</a> at the top right to support us and get notified as new scenes land ⭐</b></p>
+
+**[▶ Watch 3-Min 4K Short Film](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ Download Windows Explorer](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　｜　**[🗺 Download Blender Projects](Scenes/README.md)**　｜　**[简体中文](README.md)**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Blender 5.2.1](https://img.shields.io/badge/Blender-5.2.1-orange)
+![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6)
+[![Made with GPT-6.3 Astra](https://img.shields.io/badge/Made_with-GPT--6.3_Astra-10A37F)](#how-it-was-built)
+[![Stars](https://img.shields.io/github/stars/Chaotic-Pendulum/Gensokyo-3D?style=social)](https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers)
+
+[![X @jinrui_chen1](https://img.shields.io/badge/X-@jinrui__chen1-000000?logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=jinrui_chen1)
+[![Bilibili ClayChallen](https://img.shields.io/badge/Bilibili-ClayChallen-00A1D6?logo=bilibili&logoColor=white)](https://space.bilibili.com/3546794365553243)
+[![Xiaohongshu](https://img.shields.io/badge/Xiaohongshu-Follow-FF2442?logo=xiaohongshu&logoColor=white)](https://www.xiaohongshu.com/user/profile/69aba098000000003402d1c5)
+
+</div>
+
+<!-- VIDEO -->
+
+## Download & Usage
+
+| Deliverable | Where to Get It | Environment & Size |
+|:--|:--|:--|
+| **🎬 4K Short Film *Before the Petals Fall*** | Download the [single-file 4K edition](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4) (3m 20s, 76 shots across the full map; 2.7 GB H.264 master on the [release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)) | 435 MB · Plays directly on any HEVC-capable phone or PC |
+| **🕹️ Windows Real-Time Explorer** | Download [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe), place it in an empty folder, double-click, and select **准备并进入** (Prepare & Enter) | Win 10/11 x64 · Direct3D 11 GPU · Fetches 10.6 GiB once (~37 GiB free space recommended), runs offline afterwards |
+| **🧱 Blender Scene Projects** | Try the smallest pack [Trojan Green Asteroid](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) first, or click any preview below to download by location ([all 35 packages](Scenes/README.md)) | From 29.6 MiB · Open in Blender 5.2.1 (metric, Z-up; ready for rendering or derivative works) |
+
+<details>
+<summary><b>⌨️ Expand: Explorer Controls & Blender Opening Tips</b></summary>
+
+<br>
+
+**First route in the Explorer**: You spawn at Hakurei Shrine. Press `J` to reset to the main camera → press `Tab` to open the map and select *Human Village* (人间之里) → press `1` to cruise back to the shrine along the Eastern Foothills trail. On lower-end GPUs, launch with `./Play-Gensokyo.exe --quality 1 --fps 30`. Troubleshooting and portable copy notes are in [Engine/README](Engine/README.md) (in-app UI is currently in Chinese).
+
+| Action | Key |
+|:--|:--|
+| Look around, move | Hold mouse button + drag, W A S D |
+| Ascend, descend, sprint | Space, Q, Shift |
+| Toggle flight / ground walk | T |
+| Map, camera presets, room directory | Tab, K, L |
+| Locate nearby barrier, cross realm | N, B, then fly forward |
+| Quality preset, key help | F, H |
+
+**Blender tips**: Switch to Solid shading first on heavy scenes to inspect spatial layout, press Numpad `0` for the active camera, and `F12` to render (no embedded scripts need to be executed). To inspect a continuous overland trail, download `Human Village`, `Eastern Foothills`, and `Hakurei Shrine` together.
+
+</details>
+
+## All 33 Scenes (Click Any Image to Download `.blend` Zip)
+
+<table>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/01-Hakurei-Shrine.zip"><img src="Gallery/scenes/01.jpg" alt="Hakurei Shrine & Eastern Ridge"></a><br><sub><b>01</b>　Hakurei Shrine & Eastern Ridge</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/02-Human-Village.zip"><img src="Gallery/scenes/02.jpg" alt="Human Village & Farmlands"></a><br><sub><b>02</b>　Human Village & Farmlands</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/03-Misty-Lake.zip"><img src="Gallery/scenes/03.jpg" alt="Misty Lake & Scarlet Devil Mansion"></a><br><sub><b>03</b>　Misty Lake & Scarlet Devil Mansion</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/04-Youkai-Mountain.zip"><img src="Gallery/scenes/04.jpg" alt="Youkai Mountain & Moriya Shrine"></a><br><sub><b>04</b>　Youkai Mountain & Moriya Shrine</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/05-Forest-of-Magic.zip"><img src="Gallery/scenes/05.jpg" alt="Forest of Magic & Western Border"></a><br><sub><b>05</b>　Forest of Magic & Western Border</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/06-Bamboo-Forest.zip"><img src="Gallery/scenes/06.jpg" alt="Bamboo Forest of the Lost & Eientei"></a><br><sub><b>06</b>　Bamboo Forest of the Lost & Eientei</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/07-Garden-of-the-Sun.zip"><img src="Gallery/scenes/07.jpg" alt="Garden of the Sun & Hills"></a><br><sub><b>07</b>　Garden of the Sun & Hills</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/08-Myouren-Temple.zip"><img src="Gallery/scenes/08.jpg" alt="Myouren Temple & Great Mausoleum"></a><br><sub><b>08</b>　Myouren Temple & Great Mausoleum</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/09-Former-Hell.zip"><img src="Gallery/scenes/09.jpg" alt="Former Hell, Old Capital & Chireiden"></a><br><sub><b>09</b>　Former Hell, Old Capital & Chireiden</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/10-Netherworld.zip"><img src="Gallery/scenes/10.jpg" alt="Netherworld & Hakugyokurou"></a><br><sub><b>10</b>　Netherworld & Hakugyokurou</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W11-Shining-Needle-Castle.zip"><img src="Gallery/scenes/W11.jpg" alt="Shining Needle Castle & High Sky"></a><br><sub><b>11</b>　Shining Needle Castle & High Sky</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W12-Sanzu-River.zip"><img src="Gallery/scenes/W12.jpg" alt="Sanzu River & Higan"></a><br><sub><b>12</b>　Sanzu River & Higan</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W13-Heaven.zip"><img src="Gallery/scenes/W13.jpg" alt="Heaven & Sea of Clouds"></a><br><sub><b>13</b>　Heaven & Sea of Clouds</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W14-Senkai.zip"><img src="Gallery/scenes/W14.jpg" alt="Senkai & Hermit Grounds"></a><br><sub><b>14</b>　Senkai & Hermit Grounds</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W15-Hell-and-Animal-Realm.zip"><img src="Gallery/scenes/W15.jpg" alt="Hell & Animal Realm"></a><br><sub><b>15</b>　Hell & Animal Realm</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W16-Lunar-Capital.zip"><img src="Gallery/scenes/W16.jpg" alt="Lunar Capital & Sea of Tranquility"></a><br><sub><b>16</b>　Lunar Capital & Sea of Tranquility</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W17-Dream-World.zip"><img src="Gallery/scenes/W17.jpg" alt="Dream World"></a><br><sub><b>17</b>　Dream World</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W18-Land-of-the-Back-Door.zip"><img src="Gallery/scenes/W18.jpg" alt="Land of the Back Door"></a><br><sub><b>18</b>　Land of the Back Door</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W19-Makai-and-Hokkai.zip"><img src="Gallery/scenes/W19.jpg" alt="Makai & Hokkai"></a><br><sub><b>19</b>　Makai & Hokkai</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W20-Yakumo-Residence.zip"><img src="Gallery/scenes/W20.jpg" alt="Yakumo Residence & Border"></a><br><sub><b>20</b>　Yakumo Residence & Border</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W21-Outside-World.zip"><img src="Gallery/scenes/W21.jpg" alt="Outside World & Secret Sealing"></a><br><sub><b>21</b>　Outside World & Secret Sealing</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip"><img src="Gallery/scenes/W22.jpg" alt="Trojan Green Asteroid (Torifune)"></a><br><sub><b>22</b>　Trojan Green Asteroid (Torifune)</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W23-Primate-Spirit-Garden.zip"><img src="Gallery/scenes/W23.jpg" alt="Primate Spirit Garden"></a><br><sub><b>23</b>　Primate Spirit Garden</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W24-Fantasy-World.zip"><img src="Gallery/scenes/W24.jpg" alt="Fantasy World & Mugenkan"></a><br><sub><b>24</b>　Fantasy World & Mugenkan</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W25-Eastern-Land.zip"><img src="Gallery/scenes/W25.jpg" alt="PC-98 Eastern Land & Genmukai"></a><br><sub><b>25</b>　PC-98 Eastern Land & Genmukai</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W26-Pandemonium.zip"><img src="Gallery/scenes/W26.jpg" alt="PC-98 Makai & Pandemonium"></a><br><sub><b>26</b>　PC-98 Makai & Pandemonium</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W27-Classic-Hell.zip"><img src="Gallery/scenes/W27.jpg" alt="PC-98 Classic Hell"></a><br><sub><b>27</b>　PC-98 Classic Hell</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/13-Eastern-Foothills.zip"><img src="Gallery/scenes/13.jpg" alt="Eastern Foothills Trail"></a><br><sub><b>28</b>　Eastern Foothills Trail</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/14-Western-Woodlands.zip"><img src="Gallery/scenes/14.jpg" alt="Western Woodlands & Lakeshore"></a><br><sub><b>29</b>　Western Woodlands & Lakeshore</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/15-Southern-Fields.zip"><img src="Gallery/scenes/15.jpg" alt="Southern Fields & Bamboo Path"></a><br><sub><b>30</b>　Southern Fields & Bamboo Path</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/16-Underground-Passage.zip"><img src="Gallery/scenes/16.jpg" alt="Wind Cave & Underground Passage"></a><br><sub><b>31</b>　Wind Cave & Underground Passage</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/17-Temple-Approach.zip"><img src="Gallery/scenes/17.jpg" alt="Northern Suburbs & Temple Approach"></a><br><sub><b>32</b>　Northern Suburbs & Temple Approach</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/basin-Chozubachi.zip"><img src="Gallery/scenes/basin.jpg" alt="Forest Chozubachi (Water Basin)"></a><br><sub><b>33</b>　Forest Chozubachi (Water Basin)</sub></td>
+</tr>
+</table>
+
+<sub>Click any thumbnail to download its standalone `.zip` project. Two shared asset libraries (`Botanical Library` and `Terrain Junctions`) bring the total to 35 packages — full manifest and SHA-256 checksums in [Scenes/README](Scenes/README.md).</sub>
+
+| Module | Scale & Entry |
+|:--|:--|
+| **Blender Projects** | 27 main regions + 5 connecting terrains + 2 shared libraries + 1 close-up scene = 35 ZIPs (5.80 GiB), [browse & download](Scenes/README.md) |
+| **Windows Explorer** | Continuous flight & walking across 33 regions, 25 barrier pairs, 2,863 enterable rooms & facilities, dynamic lighting, [manual & build guide](Engine/README.md) |
+| **Short Film *Before the Petals Fall*** | 76 shots, 4,800 frames, 3840 × 1728 at 24 fps; [`Cinematic/cut.py`](Cinematic/cut.py) reproduces individual frames by shot and frame number |
+| **Source Code** | [Procedural Modeling `Generators/`](Generators/), [Real-Time Engine `Engine/`](Engine/), [Camera Rigs `Cinematic/`](Cinematic/), [Verification Tools `Tools/`](Tools/) |
+
+## How It Was Built
+
+We generated a few concept images early on to settle the tone of each region. Every procedural modeling script, the C++ / Direct3D 11 real-time viewer, and all 76 camera rigs for the short film were written by GPT-6.3 Astra. All buildings and terrain are generated directly from code, paired with CC0 PBR textures and HDRIs from [Poly Haven](https://polyhaven.com/) — zero hand-modeled geometry.
+
+The repo includes two zero-dependency Python standard-library generators you can run right away to export `.obj` meshes:
+
+```sh
+python Generators/torifune/export.py shrine shrine.obj   # Export Torifune Shrine: timber frame, lanterns & shimenawa
+python Generators/torifune/export.py fig fig.obj         # Export greenhouse strangler fig: trunk, aerial roots & foliage
+```
+
+More scripts: [Terrain seam & elevation tests](Generators/terrain/terrain.py)　·　[Reproduce any frame of *Before the Petals Fall*](Cinematic/)　·　[Build the Windows Explorer from source](Engine/README.md#开发说明)
+
+## Known Limitations & Feedback
+
+This is the `v0.1.0` initial release; a few known boundaries up front:
+
+- **Layout & architectural choices**: Relative locations, terrain scale, and interior structures reflect our own spatial design rather than strict canon research. If a spot conflicts with official Touhou lore, feel free to open an [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) with screenshots or source references.
+- **Legacy corridor scene omitted from zips**: 7 shots in the short film (shots 20–22, 43–44, 51, 66) rely on an older Mirror-Water Corridor build that is not bundled in the `v0.1.0` `.blend` archives, though the converted space is walkable inside the Windows Explorer.
+- **Platform & hardware**: The real-time explorer currently runs on 64-bit Windows 10/11 only (Chinese in-app UI). Streaming speed and frame rate across large regions scale with GPU, RAM, and SSD throughput. For crashes or checksum failures, please attach your GPU model, OS version, and `--repair` console output in an Issue; code improvements are welcome via Pull Request.
+
+## License & Rights
+
+- Source code and original team creations in this repository are released under the [MIT License](LICENSE).
+- *Touhou Project* worldbuilding, characters, place names, and original music belong to ZUN (Team Shanghai Alice). This is an unofficial fan work — please also follow the [Touhou Project derivative work guidelines](https://touhou-project.news/guideline/) for any secondary use.
+- Scene materials come from Poly Haven (CC0), embedded fonts use SIL Open Font License 1.1, and music arrangement / foley credits are listed on the [short film release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0). See [NOTICE.md](NOTICE.md) for the item-by-item manifest.
+
+Built by [Chaotic Pendulum (混沌摆科技)](https://github.com/Chaotic-Pendulum).

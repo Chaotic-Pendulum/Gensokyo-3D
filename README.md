@@ -10,7 +10,7 @@
 
 <p><b>⭐ 喜欢这个项目，请点亮右上角 <a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers">Star</a> 支持我们，第一时间接收新场景更新 ⭐</b></p>
 
-**[▶ 看 3 分钟 4K 短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　｜　**[🗺 下载 Blender 工程](Scenes/README.md)**　｜　**[English](#english)**
+**[▶ 看 3 分钟 4K 短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　｜　**[🗺 下载 Blender 工程](Scenes/README.md)**　｜　**[English](README_EN.md)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Blender 5.2.1](https://img.shields.io/badge/Blender-5.2.1-orange)
@@ -151,31 +151,3 @@ python Generators/torifune/export.py fig fig.obj         # 导出温室绞榕：
 - 场景材质取自 Poly Haven（CC0），工程内嵌字体遵循 SIL Open Font License 1.1，短片配乐改编与环境音效出处详见[短片发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)，逐项资产清单见 [NOTICE.md](NOTICE.md)。
 
 [混沌摆科技 Chaotic Pendulum](https://github.com/Chaotic-Pendulum) 出品。
-
----
-
-<a id="english"></a>
-
-## English
-
-<div align="center">
-
-### Zero Hand-Modeled Assets · All of Touhou's Gensokyo, Built in 3D by [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
-
-Fly from Hakurei Shrine and the Human Village all the way to the Scarlet Devil Mansion and the Lunar Capital — **33 connected regions**, **2,863 enterable rooms**, **35 Blender projects**, and a real-time Windows explorer, all open-sourced.
-
-<p><b>⭐ Enjoy this project? Drop a <a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers">Star</a> at the top right and follow <a href="https://x.com/jinrui_chen1">@jinrui_chen1</a> on X for new scenes ⭐</b></p>
-
-</div>
-
-We generated a few concept images early on to settle the look of each area. Every procedural modeling script, the C++ / Direct3D 11 real-time viewer, and all 76 camera rigs for the short film were written by GPT-6.3 Astra, paired with CC0 PBR textures and HDRIs from [Poly Haven](https://polyhaven.com/). Nothing was modeled by hand.
-
-| Download | Link | Requirements |
-|:--|:--|:--|
-| **🎬 Watch the 4K Short Film (3:20)** | Download the [single-file 4K HEVC MP4](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4) (76 shots across Gensokyo; 2.7 GB H.264 split archive on the [release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)) | 435 MB · Any HEVC-capable player |
-| **🕹️ Fly Through It on Windows** | Run [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe) in an empty folder and click **准备并进入** | Win 10/11 x64 · D3D11 GPU · Fetches 10.6 GiB once (~37 GiB free during setup), offline afterwards |
-| **🧱 Open the Blender Scenes** | Try the compact [Trojan Green Asteroid](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) pack, or click any thumbnail in the gallery above | From 29.6 MiB · Blender 5.2.1 (metric, Z-up; no auto-run scripts needed) |
-
-**Viewer controls**: Hold mouse button + drag to look, `WASD` to move, `Space` / `Q` up and down, `Shift` sprint, `T` flight/walk, `Tab` map, `K` camera presets, `L` room list, `N` / `B` locate barriers, `F` quality, `H` help (in-app UI is in Chinese).
-
-**Notes & License**: Initial `v0.1.0` release. Geography and architecture reflect our own spatial layout rather than strict canon, and 7 film shots (20–22, 43–44, 51, 66) use an older corridor build omitted from the `.blend` zips (still walkable in the Windows viewer). Found a lore mismatch or crash? Open an [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) or PR. Code and original team work are under the [MIT License](LICENSE); Touhou Project IP belongs to ZUN / Team Shanghai Alice ([derivative guidelines](https://touhou-project.news/guideline/)). Third-party assets are listed in [NOTICE.md](NOTICE.md).
