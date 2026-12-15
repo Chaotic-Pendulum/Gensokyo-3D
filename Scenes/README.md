@@ -63,7 +63,7 @@
 
 ## 批量下载
 
-已在 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 登录且有仓库访问权限时，可以按文件名批量下载。下例只取人里、东麓和神社。删除或改动已有文件前，请另存自己的修改版本。
+安装 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 后，可以按文件名批量下载。下例只取人里、东麓和神社。删除或改动已有文件前，请另存自己的修改版本。
 
 ```sh
 gh release download v0.1.0 -R Chaotic-Pendulum/Gensokyo-3D -p "02-*.zip" -p "13-*.zip" -p "01-*.zip" -D archives --skip-existing
