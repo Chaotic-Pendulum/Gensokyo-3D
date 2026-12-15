@@ -1,18 +1,18 @@
-# 作品与素材说明
+# 版权与第三方素材清单 (NOTICE)
 
-《幻想乡 3D》是东方 Project 的非官方同人创作。原作与相关权利归 ZUN、上海爱丽丝幻乐团及相应权利人。创作团队对各处空间的选址、尺度与连接作了独立设计，不能作为原作地理考据结论。
+《幻想乡 3D》（Gensokyo 3D）是《东方 Project》的非官方同人作品。原作角色、地名、音乐与世界观设定版权归 ZUN（上海爱丽丝幻乐团）及相应权利人所有。全图各区域的方位排布、建筑尺度与道路衔接均为团队自己的空间推演，不作为原作设定考据依据。
 
-## 使用范围
+## 开源范围与使用边界
 
-本仓库的代码与创作团队的原创内容按 [MIT 许可](LICENSE) 开放。MIT 只覆盖团队自己拥有权利的部分。东方 Project 的角色、地名、设定与原曲归 ZUN、上海爱丽丝幻乐团及相应权利人，二次使用请同时遵守[东方 Project 二次创作指南](https://touhou-project.news/guideline/)。下文列出的第三方素材按各自许可使用。
+本仓库源码与团队原创内容按 [MIT License](LICENSE) 开源（仅覆盖团队自身拥有权利的部分）。涉及《东方 Project》角色、地名、设定与原曲改编的二次使用，请同时遵守[东方 Project 二次创作指南](https://touhou-project.news/guideline/)；下文所列第三方资产各自沿用其原始许可。
 
-Blender 的工程输出与调用 Blender Python API 的脚本有不同许可要求，详见 [Blender FAQ](https://www.blender.org/support/faq/)。此版本不包含 Blender 本体、原作游戏文件、原曲录音、同人乐谱和宣传片音频。
+调用 Blender Python API（`bpy`）的脚本与 `.blend` 工程产出的许可边界详见 [Blender 官方 FAQ](https://www.blender.org/support/faq/)。本仓库分发内容不含 Blender 软件本体、东方原作游戏文件、原曲音频及同人乐谱源文件。
 
-## 材质与环境资产
+## 材质与天空环境球（Poly Haven · CC0）
 
-下表按工程内使用的文件名与制作记录汇总。Poly Haven 的[素材许可为 CC0](https://polyhaven.com/license)，只覆盖相应素材。作者栏留空的条目可通过资源链接查看来源。
+以下 PBR 贴图、植被资产与 HDRI 天空球取自 Poly Haven，均按 [CC0 1.0 公共领域许可](https://polyhaven.com/license) 使用（作者署名整理自工程制作记录，标 `—` 的条目可点进链接查看原始页面）：
 
-| Poly Haven 素材 | 制作记录中的作者 |
+| Poly Haven 资产 ID | 原作者 |
 |:--|:--|
 | [aerial_grass_rock](https://polyhaven.com/a/aerial_grass_rock) | Rob Tuytel |
 | [cliff_side](https://polyhaven.com/a/cliff_side) | James Ray Cock, Jenelle van Heerden, Dario Barresi |
@@ -43,10 +43,11 @@ Blender 的工程输出与调用 Blender Python API 的脚本有不同许可要�
 | [sparse_grass](https://polyhaven.com/a/sparse_grass) | Amal Kumar |
 | [tree_stump_02](https://polyhaven.com/a/tree_stump_02) | Rob Tuytel |
 
-## 嵌入字体
+## 工程内嵌字体（SIL OFL 1.1）
 
-04、08、17 号工程使用 Yuji Syuku，08 号另用 Ma Shan Zheng。工程包内各自附有版权声明和 SIL Open Font License 1.1 全文。
+`04`、`08`、`17` 号场景工程内嵌了 `Yuji Syuku` 字体，`08` 号工程另嵌 `Ma Shan Zheng` 字体；对应压缩包内均附有原始版权声明与 SIL Open Font License 1.1 全文。
 
-## 版本边界
+## 版本收录说明
 
-Blender 工程版 v0.1.0 中，镜水回廊依赖旧工程和配套脚本，未作为单独的 .blend 分发。Windows 漫游版包含已转换的镜水回廊和实时通行数据。妖怪之山、永远亭与太阳花田各保留一套当前工程。镜头表中引用旧版的段落仍保留对应的制作编号。
+- `v0.1.0` Blender 工程包未单独打包依赖早期旧工程的「镜水回廊」`.blend` 文件（`Cinematic/cut.py` 镜头表中仍保留对应的历史制作编号）；Windows 漫游版 `skywalk-v1.1.1` 已包含转换后的镜水回廊实机场景与通行网格。
+- 妖怪之山、永远亭与太阳花田在 `v0.1.0` 中均只收录当前定稿工程，历史迭代版本不再随包分发。
