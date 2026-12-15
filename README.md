@@ -61,16 +61,63 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="Gallery/01-hakurei.jpg" alt="01 博丽神社"><br><sub>01　博丽神社</sub></td>
-<td width="33%" align="center"><img src="Gallery/02-village.jpg" alt="02 人间之里"><br><sub>02　人间之里</sub></td>
-<td width="33%" align="center"><img src="Gallery/03-library.jpg" alt="03 红魔馆大图书馆"><br><sub>03　红魔馆大图书馆</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/01-Hakurei-Shrine.zip"><img src="Gallery/scenes/01.jpg" alt="01 博丽神社与东部山境"></a><br><sub><b>01</b>　博丽神社与东部山境</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/02-Human-Village.zip"><img src="Gallery/scenes/02.jpg" alt="02 人类村落与田园"></a><br><sub><b>02</b>　人类村落与田园</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/03-Misty-Lake.zip"><img src="Gallery/scenes/03.jpg" alt="03 雾之湖与红魔馆"></a><br><sub><b>03</b>　雾之湖与红魔馆</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="Gallery/04-mountain.jpg" alt="04 妖怪之山"><br><sub>04　妖怪之山</sub></td>
-<td width="33%" align="center"><img src="Gallery/W11-castle.jpg" alt="W11 辉针城"><br><sub>W11　辉针城</sub></td>
-<td width="33%" align="center"><img src="Gallery/W16-lunar.jpg" alt="W16 月之都"><br><sub>W16　月之都</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/04-Youkai-Mountain.zip"><img src="Gallery/scenes/04.jpg" alt="04 妖怪之山与守矢神社"></a><br><sub><b>04</b>　妖怪之山与守矢神社</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/05-Forest-of-Magic.zip"><img src="Gallery/scenes/05.jpg" alt="05 魔法森林与西侧边界"></a><br><sub><b>05</b>　魔法森林与西侧边界</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/06-Bamboo-Forest.zip"><img src="Gallery/scenes/06.jpg" alt="06 迷途竹林与永远亭"></a><br><sub><b>06</b>　迷途竹林与永远亭</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/07-Garden-of-the-Sun.zip"><img src="Gallery/scenes/07.jpg" alt="07 太阳花田与山野"></a><br><sub><b>07</b>　太阳花田与山野</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/08-Myouren-Temple.zip"><img src="Gallery/scenes/08.jpg" alt="08 命莲寺与地下大祀庙"></a><br><sub><b>08</b>　命莲寺与地下大祀庙</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/09-Former-Hell.zip"><img src="Gallery/scenes/09.jpg" alt="09 旧地狱、旧都与地灵殿"></a><br><sub><b>09</b>　旧地狱、旧都与地灵殿</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/10-Netherworld.zip"><img src="Gallery/scenes/10.jpg" alt="10 冥界与白玉楼"></a><br><sub><b>10</b>　冥界与白玉楼</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W11-Shining-Needle-Castle.zip"><img src="Gallery/scenes/W11.jpg" alt="W11 辉针城与高空"></a><br><sub><b>W11</b>　辉针城与高空</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W12-Sanzu-River.zip"><img src="Gallery/scenes/W12.jpg" alt="W12 三途河与彼岸"></a><br><sub><b>W12</b>　三途河与彼岸</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W13-Heaven.zip"><img src="Gallery/scenes/W13.jpg" alt="W13 天界与玄云海"></a><br><sub><b>W13</b>　天界与玄云海</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W14-Senkai.zip"><img src="Gallery/scenes/W14.jpg" alt="W14 仙界与修行地"></a><br><sub><b>W14</b>　仙界与修行地</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W15-Hell-and-Animal-Realm.zip"><img src="Gallery/scenes/W15.jpg" alt="W15 现地狱与畜生界"></a><br><sub><b>W15</b>　现地狱与畜生界</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W16-Lunar-Capital.zip"><img src="Gallery/scenes/W16.jpg" alt="W16 月之都与静海"></a><br><sub><b>W16</b>　月之都与静海</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W17-Dream-World.zip"><img src="Gallery/scenes/W17.jpg" alt="W17 梦境世界"></a><br><sub><b>W17</b>　梦境世界</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W18-Land-of-the-Back-Door.zip"><img src="Gallery/scenes/W18.jpg" alt="W18 后户之国"></a><br><sub><b>W18</b>　后户之国</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W19-Makai-and-Hokkai.zip"><img src="Gallery/scenes/W19.jpg" alt="W19 魔界与法界"></a><br><sub><b>W19</b>　魔界与法界</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W20-Yakumo-Residence.zip"><img src="Gallery/scenes/W20.jpg" alt="W20 八云邸与边界异景"></a><br><sub><b>W20</b>　八云邸与边界异景</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W21-Outside-World.zip"><img src="Gallery/scenes/W21.jpg" alt="W21 外界与秘封行旅"></a><br><sub><b>W21</b>　外界与秘封行旅</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip"><img src="Gallery/scenes/W22.jpg" alt="W22 鸟船遗迹"></a><br><sub><b>W22</b>　鸟船遗迹</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W23-Primate-Spirit-Garden.zip"><img src="Gallery/scenes/W23.jpg" alt="W23 灵长新益京"></a><br><sub><b>W23</b>　灵长新益京</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W24-Fantasy-World.zip"><img src="Gallery/scenes/W24.jpg" alt="W24 梦幻世界与梦幻馆"></a><br><sub><b>W24</b>　梦幻世界与梦幻馆</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W25-Eastern-Land.zip"><img src="Gallery/scenes/W25.jpg" alt="W25 旧作东之国与幻梦界"></a><br><sub><b>W25</b>　旧作东之国与幻梦界</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W26-Pandemonium.zip"><img src="Gallery/scenes/W26.jpg" alt="W26 旧作魔界与万魔殿"></a><br><sub><b>W26</b>　旧作魔界与万魔殿</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W27-Classic-Hell.zip"><img src="Gallery/scenes/W27.jpg" alt="W27 旧作地狱"></a><br><sub><b>W27</b>　旧作地狱</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/13-Eastern-Foothills.zip"><img src="Gallery/scenes/13.jpg" alt="13 东麓山道与山脚"></a><br><sub><b>13</b>　东麓山道与山脚</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/14-Western-Woodlands.zip"><img src="Gallery/scenes/14.jpg" alt="14 西境林路与湖岸"></a><br><sub><b>14</b>　西境林路与湖岸</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/15-Southern-Fields.zip"><img src="Gallery/scenes/15.jpg" alt="15 南境原野与竹径"></a><br><sub><b>15</b>　南境原野与竹径</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/16-Underground-Passage.zip"><img src="Gallery/scenes/16.jpg" alt="16 风穴与地底通道"></a><br><sub><b>16</b>　风穴与地底通道</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/17-Temple-Approach.zip"><img src="Gallery/scenes/17.jpg" alt="17 人里北郊与寺前参道"></a><br><sub><b>17</b>　人里北郊与寺前参道</sub></td>
+<td width="33%" align="center"><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/basin-Chozubachi.zip"><img src="Gallery/scenes/basin.jpg" alt="basin 林下手水钵"></a><br><sub><b>basin</b>　林下手水钵</sub></td>
 </tr>
 </table>
+
+<sub>点图片即可下载该处的 Blender 工程。另有 11 林木与林下植被、12 水系道路与跨区衔接两个素材工程，见[场景目录](Scenes/README.md)。</sub>
 
 | 内容 | 规模 |
 |:--|:--|
