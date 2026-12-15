@@ -24,7 +24,7 @@ Fly from Hakurei Shrine and the Human Village all the way to the Scarlet Devil M
 
 </div>
 
-https://github.com/user-attachments/assets/1dc5a450-3f9c-4b27-a7f5-2af273b203c3
+https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 
 ## Download & Usage
 
