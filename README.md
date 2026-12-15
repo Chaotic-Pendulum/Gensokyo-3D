@@ -8,7 +8,7 @@
 
 从博丽神社、人间之里、红魔馆一路飞到月之都——**33 处区域**无缝连通、**2,863 间房屋**可推门走入，代码、**35 个 Blender 工程**与 Windows 实时漫游版全部开源。
 
-<p><b>⭐ 喜欢这个项目，请点亮右上角 <a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers">Star</a> 支持我们，第一时间接收新场景更新 ⭐</b></p>
+<p><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers"><img src="Gallery/star-cn.svg" alt="⭐ 喜欢这个项目，请点亮右上角 Star 支持我们，第一时间接收新场景更新 ⭐" width="720"></a></p>
 
 **[▶ 看 3 分钟 4K 短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　｜　**[🗺 下载 Blender 工程](Scenes/README.md)**　｜　**[English](README_EN.md)**
 

@@ -8,7 +8,7 @@
 
 Fly from Hakurei Shrine and the Human Village all the way to the Scarlet Devil Mansion and the Lunar Capital — **33 connected regions**, **2,863 enterable rooms**, **35 Blender projects**, and a real-time Windows explorer, all open-sourced.
 
-<p><b>⭐ Enjoy this project? Click <a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers">Star</a> at the top right to support us and get notified as new scenes land ⭐</b></p>
+<p><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers"><img src="Gallery/star-en.svg" alt="⭐ Enjoy this project? Click Star at the top right to support us and get notified as new scenes land ⭐" width="760"></a></p>
 
 **[▶ Watch 3-Min 4K Short Film](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ Download Windows Explorer](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　｜　**[🗺 Download Blender Projects](Scenes/README.md)**　｜　**[简体中文](README.md)**
 
