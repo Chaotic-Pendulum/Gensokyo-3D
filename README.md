@@ -13,13 +13,16 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6)
 [![Made with GPT-6.3 Astra](https://img.shields.io/badge/Made_with-GPT--6.3_Astra-10A37F)](#怎么做出来的)
 [![Stars](https://img.shields.io/github/stars/Chaotic-Pendulum/Gensokyo-3D?style=social)](https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers)
-[![Follow @jinrui_chen1](https://img.shields.io/badge/Follow-@jinrui__chen1-000000?logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=jinrui_chen1)
+
+[![X @jinrui_chen1](https://img.shields.io/badge/X-@jinrui__chen1-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=jinrui_chen1)
+[![B站 ClayChallen](https://img.shields.io/badge/B%E7%AB%99-ClayChallen-00A1D6?style=for-the-badge&logo=bilibili&logoColor=white)](https://space.bilibili.com/3546794365553243)
+[![小红书](https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E5%85%B3%E6%B3%A8-FF2442?style=for-the-badge&logo=xiaohongshu&logoColor=white)](https://www.xiaohongshu.com/user/profile/69aba098000000003402d1c5)
 
 **[▶ 看 3 分钟短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　·　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)**　·　**[🗺 按地点下载工程](Scenes/README.md)**
 
 [选一个入口](#选一个入口) · [里面有什么](#里面有什么) · [怎么做出来的](#怎么做出来的) · [现在的状态](#现在的状态) · [挑错和参与](#挑错和参与) · [English](#english)
 
-<sub>⭐ 觉得有意思就点个 Star，让更多东方众和做 3D 的人看到。新场景和版本更新也会出现在你的 GitHub 动态里。制作过程在 [X @jinrui_chen1](https://x.com/jinrui_chen1) 和 [B站](https://space.bilibili.com/3546794365553243) 更新。</sub>
+<sub>⭐ 觉得有意思就点个 Star，让更多东方众和做 3D 的人看到。新场景和版本更新也会出现在你的 GitHub 动态里。制作过程在上面的 X、B站和小红书更新。</sub>
 
 ![《花落之前》片段：神社、人里、红魔馆图书馆、辉针城、月之都](Gallery/tour.gif)
 
