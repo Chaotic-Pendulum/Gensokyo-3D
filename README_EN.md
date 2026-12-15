@@ -10,7 +10,7 @@ Fly from Hakurei Shrine and the Human Village all the way to the Scarlet Devil M
 
 <p><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers"><img src="Gallery/star-en.svg" alt="⭐ Enjoy this project? Click Star at the top right to support us and get notified as new scenes land ⭐" width="760"></a></p>
 
-**[▶ Watch 3-Min 4K Short Film](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ Download Windows Explorer](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.2/Play-Gensokyo.exe)**　｜　**[🗺 Download Blender Projects](Scenes/README.md)**　｜　**[简体中文](README.md)**
+**[▶ Watch 3-Min 4K Short Film](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ Download Windows Explorer](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.2/Play-Gensokyo.exe)**　｜　**[🗺 Download Blender Projects](Scenes/README.md)**　｜　**[简体中文](README.md)**　｜　**[日本語](README_JA.md)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Blender 5.2.1](https://img.shields.io/badge/Blender-5.2.1-orange)
