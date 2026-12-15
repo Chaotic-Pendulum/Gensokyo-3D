@@ -1,6 +1,6 @@
 # 天游 · Windows 漫游版手册
 
-[下载 Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)　·　[8 个资源包发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)　·　[返回仓库首页](../README.md)
+[下载 Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.2/Play-Gensokyo.exe)　·　[8 个资源包发行页（1.1.1，1.1.2 沿用）](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)　·　[返回仓库首页](../README.md)
 
 ## 安装与首次启动
 
