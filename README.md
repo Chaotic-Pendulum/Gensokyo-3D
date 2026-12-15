@@ -30,9 +30,9 @@ https://github.com/user-attachments/assets/1dc5a450-3f9c-4b27-a7f5-2af273b203c3
 
 | 内容 | 获取入口 | 环境与体积 |
 |:--|:--|:--|
-| **🎬 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，76 镜走遍全图；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直接播放 |
-| **🕹️ Windows 实时漫游版** | 下载启动器兼游戏本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 会自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；浏览器慢也可在[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)用下载器提前下好 8 个 `.pak`，再点 **选择资源包目录** | Win 10/11 · DX11 显卡 · 建议预留 37 GiB，解包后离线可玩 |
-| **🧱 Blender 场景工程** | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · Blender 5.2.1 打开（米制 / Z 轴向上，可用于渲染或二创） |
+| **🎬 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，由 Blender 满配原版工程 Cycles 离线渲染；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直接播放 |
+| **🧱 Blender 满配原版工程**<br><sub>（视频与预览图同款）</sub> | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · **视频里的完整高精度模型与 Cycles 光影材质均在此处** · Blender 5.2.1 打开 |
+| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.1/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 · DX11 显卡 · **为保证 33 区无缝实时飞行流畅度，模型面数与光影均做了轻量化裁剪（画质低于短片与 `.blend` 原工程）** |
 
 <details>
 <summary><b>⌨️ 展开查看：漫游版操作按键 & Blender 打开提示</b></summary>
