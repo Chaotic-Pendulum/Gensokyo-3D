@@ -29,7 +29,10 @@ def main():
     zig = str(Path(args.zig).resolve())
     output = BASE / 'bin'
     output.mkdir(exist_ok=True)
+    # Target a generic x86-64 CPU. Without -mcpu Zig compiles for the build
+    # machine (e.g. znver4 with AVX-512) and the exe dies at launch elsewhere.
     flags = [
+        '-target', 'x86_64-windows-gnu', '-mcpu=x86_64_v2',
         '-std=c++17', '-O0' if args.debug else '-O2', '-ffast-math', '-DNDEBUG',
         '-DUNICODE', '-D_UNICODE', '-I', 'src', '-Wno-microsoft-exception-spec',
         '-Wno-missing-braces', '-Wno-deprecated-declarations', '-Wno-pragma-pack', '-Wno-unqualified-std-cast-call'

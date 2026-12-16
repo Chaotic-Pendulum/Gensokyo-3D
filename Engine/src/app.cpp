@@ -647,7 +647,7 @@ struct Application{
         check(output.parent_path()==cacheDir,"invalid capture directory");
         fs::create_directories(output);
         journal.open(output/"run.log",ios::binary|ios::trunc);
-        logline("Skywalk 1.1.2 (resources 1.1.1)");init();
+        logline("Skywalk 1.1.3 (resources 1.1.1)");init();
         if(testing&&args.has(L"--bake"))bakeVolumes(renderer,utf8(args.get(L"--sites",L"")),args.number(L"--directions",40),args.number(L"--map-size",2048),args.has(L"--replace"));
         else if(testing&&args.has(L"--gates-test"))doorAudit();
         else if(testing&&args.has(L"--catalogue"))catalogueAudit(false);
