@@ -857,10 +857,10 @@ void flying(Store& store,const State& s,U* pixels,float z){
                 c.text(keyText,{19,mid-15,142,30},14.5f,gold);
                 c.text(text,{166,mid-15,194,30},15,paper);
             };
-            guide(0,L"W A S D  /  T",L"移动 / 落地步行");
+            guide(0,L"W A S D  /  T",L"移动 / 飞行·步行切换");
             guide(1,L"拖动 / 方向键 / V",L"转头 / 切换自由环视");
-            guide(2,L"空格  /  Ctrl",L"上升  /  下降");
-            guide(3,L"滚轮  /  Shift",L"调速  /  加速");
+            guide(2,L"空格  /  Q·Ctrl",L"上升 (步行跳跃) / 下降");
+            guide(3,L"滚轮  /  Shift",L"飞行·步行调速 / 加速");
             guide(4,L"R  /  J  /  C",L"起点 / 主取景 / 精选");
             guide(5,L"F  /  P",L"切换画质  /  统计");
             guide(6,L"F12 / Shift + F12",L"当前画面 / 4K 取景");

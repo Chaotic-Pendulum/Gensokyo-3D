@@ -55,7 +55,7 @@ struct Application{
     Camera camera;HWND window=nullptr;HINSTANCE module=nullptr;
     bool running=true,active=true,dirty=true,drag=false,shot=false,resized=false,minimized=false,ready=false,testing=false;
     bool key[256]{};
-    int selected=0,speed=2,photo=-1,road=-1;
+    int selected=0,speed=3,photo=-1,road=-1;
     float along=0;
     bool reverse=false,welcome=true;
     V3 velocity{};
@@ -254,6 +254,7 @@ struct Application{
             return;
         }
         if(vk=='T'){settleOnGround();return;}
+        if(vk==VK_SPACE&&walker.engaged){walkJump();return;}
         if(vk=='O'){
             renderer.eyeMeter.lantern=!renderer.eyeMeter.lantern;
             notify(renderer.eyeMeter.lantern?L"已点亮随身灯    ·    O 熄灯":L"已熄灯");return;
@@ -365,7 +366,15 @@ struct Application{
             if(key[VK_CONTROL]||(GET_KEYSTATE_WPARAM(p)&MK_CONTROL)){
                 if(camera.lens>0.f)camera.fov=2.f*atanf(18.f*display.height/(display.width*camera.lens));
                 camera.lens=0;camera.shiftX=camera.shiftY=0;camera.fov=clamp(camera.fov*(GET_WHEEL_DELTA_WPARAM(p)>0?.90f:1.11111f),.22f,1.87f);renderer.reset=true;return 0;}
-            speed=clamp(speed+(GET_WHEEL_DELTA_WPARAM(p)>0?1:-1),0,9);dirty=true;return 0;
+            if(walker.engaged){
+                walkGear=clamp(walkGear+(GET_WHEEL_DELTA_WPARAM(p)>0?1:-1),0,5);
+                float base=1.66f*walkScales[walkGear],fast=3.94f*walkScales[walkGear];
+                notify(L"步行速度  "+wide(num(base,2))+L" m/s   ·   Shift 快走  "+wide(num(fast,2))+L" m/s",1.8);
+                dirty=true;return 0;
+            }
+            speed=clamp(speed+(GET_WHEEL_DELTA_WPARAM(p)>0?1:-1),0,9);
+            notify(L"飞行速度  "+wide(num(rates[speed],1))+L" m/s",1.5);
+            dirty=true;return 0;
         case WM_LBUTTONDOWN:case WM_RBUTTONDOWN:{
             int x=GET_X_LPARAM(l),y=GET_Y_LPARAM(l);
             if(ui.directory){
@@ -415,7 +424,7 @@ struct Application{
     void reveal(){
         auto& state=renderer.state;
         state.busy=false;state.load=1.f;settleStart=-1;settleFrames=0;dirty=true;
-        if(welcome&&!testing&&road<0){notify(L"Tab  舆图　·　WASD  飞行　·　T  落地　·　K  取景簿　·　H  手引",6.);welcome=false;}
+        if(welcome&&!testing&&road<0){notify(L"Tab  舆图　·　WASD  飞行　·　滚轮  调速　·　T  落地步行　·　H  手引",6.);welcome=false;}
         else notify(road>=0?nav.roads[road].name+L"     X 自由飞行":L"",1.7);
     }
     // Called after each rendered frame while the cover is up: the view plan of that
@@ -479,10 +488,7 @@ struct Application{
         }
         camera.yaw+=dt*1.36f*(key[VK_RIGHT]-key[VK_LEFT]);
         camera.pitch=clamp(camera.pitch+dt*1.11f*(key[VK_UP]-key[VK_DOWN]),-1.559f,1.559f);
-        if(walker.engaged){
-            if(!key[VK_SPACE]&&!key['Q']){walkInput(dt);return;}
-            releaseFooting();notify(L"自由飞行");
-        }
+        if(walker.engaged){walkInput(dt);return;}
         V3 desired=camera.front()*float(key['W']-key['S'])+camera.right()*float(key['D']-key['A']);
         desired.z+=float(key[VK_SPACE])-(key[VK_CONTROL]||key['Q']);
         velocity=lerp(velocity,unit(desired,{})*rate,1-expf(-17.f*dt));
@@ -647,7 +653,7 @@ struct Application{
         check(output.parent_path()==cacheDir,"invalid capture directory");
         fs::create_directories(output);
         journal.open(output/"run.log",ios::binary|ios::trunc);
-        logline("Skywalk 1.1.3 (resources 1.1.1)");init();
+        logline("Skywalk 1.1.4 (resources 1.1.1)");init();
         if(testing&&args.has(L"--bake"))bakeVolumes(renderer,utf8(args.get(L"--sites",L"")),args.number(L"--directions",40),args.number(L"--map-size",2048),args.has(L"--replace"));
         else if(testing&&args.has(L"--gates-test"))doorAudit();
         else if(testing&&args.has(L"--catalogue"))catalogueAudit(false);

@@ -61,11 +61,11 @@ public:
 // samples span narrow thresholds. On a ledge, crossing a large drop requires
 // a deliberate return to free flight.
 struct OnFoot {
-    static constexpr float height=1.76f,eyeHeight=1.625f,radius=.185f,rise=.293f,drop=.53f;
+    static constexpr float height=1.76f,eyeHeight=1.625f,radius=.185f,walkRadius=.31f,rise=.293f,drop=.53f;
     vector<unique_ptr<ContactMap>> owned;
     vector<const ContactMap*> active;
     V3 feet{};
-    bool engaged=false;
+    bool engaged=false,interactive=false;
     float glance=0;
     fs::path archive;
     void add(size_t i,const string& code){
@@ -148,6 +148,29 @@ struct OnFoot {
         }
         return touched;
     }
+    float lowestSupport(V3 p,float minUp,float maxUp)const{
+        float lower=p.z+minUp,upper=p.z+maxUp;
+        float floor=1.e9f;const float margin=.002f;
+        for(auto* layer:active){
+            layer->visit({p.x-margin,p.y-margin,lower},{p.x+margin,p.y+margin,upper},
+                [&](V3 a,V3 b,V3 c){
+                    if(min({a.z,b.z,c.z})>floor)return true;
+                    float z=groundZ(a,b,c,p.x,p.y);
+                    if(z>-1.e8f&&z<floor&&z<=upper&&z>=lower)floor=z;
+                    return true;
+                });
+        }
+        return floor<1.e8f?floor:-1.e9f;
+    }
+    bool bodyBlocked(V3 pos,V3 along)const{
+        if(!interactive||blocked(feet,walkRadius))return blocked(pos,radius);
+        if(!blocked(pos,walkRadius))return false;
+        if(blocked(pos,radius))return true;
+        V3 probe=pos+along*.18f;
+        float pz=support(probe,rise,drop);
+        if(pz< -2000.f)return true;
+        return blocked({probe.x,probe.y,pz},radius);
+    }
     bool land(V3 camera,float limit=128.f){
         V3 origin=camera-V3{0,0,eyeHeight};
         for(int j=0;j<25;j++){
@@ -163,16 +186,57 @@ struct OnFoot {
         }
         return false;
     }
+    bool landInteractive(V3 camera){
+        V3 origin=camera-V3{0,0,eyeHeight};
+        static constexpr float radii[7]={.32f,.72f,1.25f,1.95f,2.90f,4.20f,6.00f};
+        auto sample=[&](int j){
+            V3 test=origin;
+            if(j){
+                int ring=(j-1)/8;
+                float a=float((j-1)%8)*pi/4.f+(ring&1?pi/8.f:0.f);
+                test+=V3{cosf(a)*radii[ring],sinf(a)*radii[ring],0};
+            }
+            return test;
+        };
+        for(float r:{walkRadius,radius}){
+            int limitJ=(r==walkRadius)?57:33;
+            for(int j=0;j<limitJ;j++){
+                V3 test=sample(j);
+                float z=support(test,1.35f,450.f);
+                if(z< -2000.f)continue;
+                test.z=z;if(blocked(test,r))continue;
+                feet=test;engaged=true;glance=0;return true;
+            }
+        }
+        // Rescue when free-flight camera dipped below terrain: search upward for the lowest clear surface.
+        for(float r:{walkRadius,radius}){
+            for(int j=0;j<57;j++){
+                V3 test=sample(j);
+                float curMin=.45f;
+                for(int layerTry=0;layerTry<4;++layerTry){
+                    float z=lowestSupport(test,curMin,240.f);
+                    if(z< -2000.f)break;
+                    if(!blocked({test.x,test.y,z},r)){
+                        feet={test.x,test.y,z};engaged=true;glance=0;return true;
+                    }
+                    curMin=(z-test.z)+.45f;
+                    if(curMin>=239.f)break;
+                }
+            }
+        }
+        return false;
+    }
     bool step(V3 delta){
         V3 goal=feet+delta;
+        auto along=unit(delta,{1,0,0});
         float z=support(goal,rise,drop);
         // An eye ray directly above an expansion joint may miss both boards.
         // Test opposing points inside the footprint before accepting the
         // lower face of a bevel or treating the join as the edge of a cliff.
         V3 trial{goal.x,goal.y,z};
         bool grounded=z> -2000.f;
-        if(!grounded||z<feet.z-.037f||blocked(trial)){
-            auto along=unit(delta,{1,0,0});auto across=V3{-along.y,along.x,0};
+        if(!grounded||z<feet.z-.037f||bodyBlocked(trial,along)){
+            auto across=V3{-along.y,along.x,0};
             float highest=z;
             for(auto d:{along*.105f,across*.105f,(along+across)*.082f,(along-across)*.082f}){
                 float a=support(goal+d,rise,drop),b=support(goal-d,rise,drop);
@@ -181,7 +245,7 @@ struct OnFoot {
             }
             if(highest< -2000.f)return false;
             z=highest;
-            if(blocked({goal.x,goal.y,z}))return false;
+            if(bodyBlocked({goal.x,goal.y,z},along))return false;
         }
         goal.z=z;
         feet=goal;return true;
@@ -197,6 +261,29 @@ struct OnFoot {
             if(abs(tick.y)>abs(tick.x))swap(x,y);
             if(len2(x)>.000002f&&step(x))continue;
             if(len2(y)>.000002f&&step(y))continue;
+            break;
+        }
+        float distance=len(feet-initial);
+        glance=fmodf(glance+distance*4.22f,2*pi);
+        return distance;
+    }
+    float moveAir(V3 delta){
+        delta.z=0;
+        float length=len(delta);if(length<.00005f)return 0.f;
+        float r=(interactive&&!blocked(feet,walkRadius))?walkRadius:radius;
+        int n=clamp(int(ceilf(length/.055f)),1,16);
+        V3 tick=delta/float(n);auto initial=feet;
+        auto tryAir=[&](V3 d){
+            V3 cand=feet+d;
+            if(blocked(cand,r))return false;
+            feet=cand;return true;
+        };
+        for(int i=0;i<n;i++){
+            if(tryAir(tick))continue;
+            V3 x{tick.x,0,0},y{0,tick.y,0};
+            if(abs(tick.y)>abs(tick.x))swap(x,y);
+            if(len2(x)>.000002f&&tryAir(x))continue;
+            if(len2(y)>.000002f&&tryAir(y))continue;
             break;
         }
         float distance=len(feet-initial);
