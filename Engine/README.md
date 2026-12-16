@@ -1,6 +1,6 @@
 # 天游 · Windows 漫游版手册
 
-[下载 Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)　·　[8 个资源包发行页（1.1.1，1.1.3 沿用）](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)　·　[返回仓库首页](../README.md)
+[下载 Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.4/Play-Gensokyo.exe)　·　[8 个资源包发行页（1.1.1，1.1.4 沿用）](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)　·　[返回仓库首页](../README.md)
 
 ## 安装与首次启动
 
@@ -20,13 +20,15 @@
 | 操作 | 按键 |
 |:--|:--|
 | 转动视角、前后左右移动 | 按住鼠标拖动、W A S D |
-| 垂直上升、下降、冲刺加速 | 空格、Q（或 Ctrl）、Shift |
-| 飞行 / 地面步行切换 | T |
+| 调节移动速度（飞行 10 档 / 步行 6 档） | 鼠标滚轮（默认飞行 15.0 m/s；默认步行 1.66 m/s，Shift 快走 3.94 m/s） |
+| 飞行垂直上升、下降、冲刺加速 | 空格、Q（或 Ctrl）、Shift |
+| 飞行 ↔ 地面步行切换（地下按 T 自动回地面） | T |
+| 步行跳跃翻越岩石障碍 / 拔地起飞 | 步行时单按空格跳跃；双击空格（或按 T）切回飞行 |
 | 打开舆图、预设机位簿、房间门牌簿 | Tab、K、L |
 | 在舆图标记目的地并直达下一处交界 | 舆图内 Shift + Enter，随后按 B |
 | 切换附近结界、飞至结界前、穿越异界 | N、B，随后向前飞（或按 E） |
-| 切换画质档位、全屏、按键帮助 | F、F11、H |
-| 返回上一地点、回到当前区主视角、退出 | Backspace、J、Esc |
+| 切换四档画质、帧率统计、全屏、按键帮助 | F（轻盈 / 流畅 / 精细 / 电影）、P、F11、H |
+| 返回上一地点、回起点、回主视角、退出 | Backspace、R、J、Esc |
 
 漫游版共串起 33 个可探索区域（27 组主景、5 段衔接地形与镜水回廊），地面与地底道路连续相通，天空、冥界、月都与旧作魔界等异界靠 25 对结界往返。注：为保证 33 个大区域无缝飞行时的实时帧率，漫游版对模型面数（5 级 LOD）与光影做了轻量化精简（采用 D3D11 实时几何 + 预烘焙光照），画面精度低于离线渲染短片；需要宣传片同款满配高精度模型与 Cycles 光影，请下载 [Blender 原始工程包](../Scenes/README.md)。
 
