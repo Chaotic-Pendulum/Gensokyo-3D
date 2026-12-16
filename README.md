@@ -10,7 +10,7 @@
 
 <p><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers"><img src="Gallery/star-cn.svg" alt="⭐ 喜欢这个项目，请点亮右上角 Star 支持我们，第一时间接收新场景更新 ⭐" width="720"></a></p>
 
-**[▶ 看 3 分钟 4K 短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.2/Play-Gensokyo.exe)**　｜　**[🗺 下载 Blender 工程](Scenes/README.md)**　｜　**[English](README_EN.md)**　｜　**[日本語](README_JA.md)**
+**[▶ 看 3 分钟 4K 短片](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)**　｜　**[⬇ 下载 Windows 漫游版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)**　｜　**[🗺 下载 Blender 工程](Scenes/README.md)**　｜　**[English](README_EN.md)**　｜　**[日本語](README_JA.md)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Blender 5.2.1](https://img.shields.io/badge/Blender-5.2.1-orange)
@@ -31,8 +31,8 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 | 内容 | 获取入口 | 环境与体积 |
 |:--|:--|:--|
 | **🎬 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，由 Blender 满配原版工程 Cycles 离线渲染；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直接播放 |
-| **🧱 Blender 满配原版工程**<br><sub>（视频与预览图同款）</sub> | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · **视频里的完整高精度模型与 Cycles 光影材质均在此处** · Blender 5.2.1 打开 |
-| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.2/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 · DX11 显卡 · **为保证 33 区无缝实时飞行流畅度，模型面数与光影均做了轻量化裁剪（画质低于短片与 `.blend` 原工程）** |
+| **🧱 Blender 满配原版工程**<br><sub>（视频与预览图同款）</sub> | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · **视频里的完整高精度模型与 Cycles 光影材质均在此处** · 需 **Blender 5.2.1** 打开（4.x 等旧版打开会闪退） |
+| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 · DX11 显卡 · **为保证 33 区无缝实时飞行流畅度，模型面数与光影均做了轻量化裁剪（画质低于短片与 `.blend` 原工程）** |
 
 <details>
 <summary><b>⌨️ 展开查看：漫游版操作按键 & Blender 打开提示</b></summary>
