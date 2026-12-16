@@ -520,7 +520,7 @@ struct Application{
         display.init(window,w,h,offscreen);
         if(!testing||args.has(L"--monitor"))thermal.monitor(display.model);
         chapter(.56f,L"正在读入森林、屋舍与光影");
-        int level=clamp(args.number(L"--quality",testing?1:3),0,3);
+        int level=clamp(args.number(L"--quality",1),0,3);
         renderer.eyeMeter.enabled=!args.has(L"--no-meter")&&!args.has(L"--inspect");
         renderer.eyeMeter.lantern=args.has(L"--lantern");
         renderer.undergrowth.enabled=!args.has(L"--no-groundcover")&&!args.has(L"--bake");
@@ -653,7 +653,7 @@ struct Application{
         check(output.parent_path()==cacheDir,"invalid capture directory");
         fs::create_directories(output);
         journal.open(output/"run.log",ios::binary|ios::trunc);
-        logline("Skywalk 1.1.4 (resources 1.1.1)");init();
+        logline("Skywalk 1.1.5 (resources 1.1.1)");init();
         if(testing&&args.has(L"--bake"))bakeVolumes(renderer,utf8(args.get(L"--sites",L"")),args.number(L"--directions",40),args.number(L"--map-size",2048),args.has(L"--replace"));
         else if(testing&&args.has(L"--gates-test"))doorAudit();
         else if(testing&&args.has(L"--catalogue"))catalogueAudit(false);
