@@ -28,14 +28,29 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 
 ## Download & Usage
 
+> 🔧 **Windows Explorer updated to `1.1.3`**: Fixed an issue where double-clicking did nothing on CPUs without AVX-512 (now compiled for generic x86-64). **If you already downloaded an earlier build, just replace [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) (4.6 MB)** — no need to re-download the 8 `.pak` packs.
+
 | Deliverable | Where to Get It | Environment & Fidelity |
 |:--|:--|:--|
 | **🎬 4K Short Film *Before the Petals Fall*** | Download the [single-file 4K edition](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4) (3m 20s, rendered offline in Cycles from the full Blender projects; 2.7 GB H.264 master on the [release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)) | 435 MB · Plays directly on any HEVC-capable phone or PC |
 | **🧱 Full-Fidelity Blender Projects**<br><sub>(As seen in the video & gallery)</sub> | Try the smallest pack [Trojan Green Asteroid](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) first, or click any preview below to download by location ([all 35 packages](Scenes/README.md)) | From 29.6 MiB · **Full high-poly geometry & Cycles lighting shown in the film** · Requires **Blender 5.2.1** (older versions such as 4.x crash when opening these files) |
-| **🕹️ Windows Real-Time Explorer**<br><sub>(Lightweight build)</sub> | Download the launcher & client [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) (4.6 MB) into an empty folder, double-click, and hit **准备并进入** to auto-download the 8 `.pak` packs (10.6 GiB); or pre-download `.pak` files from the [release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1) and click **选择资源包目录** | Win 10/11 x64 · D3D11 GPU · **Simplified LOD meshes & pre-baked lighting for smooth real-time flight across all 33 regions (lower visual fidelity than the film & `.blend` files)** |
+| **🕹️ Windows Real-Time Explorer**<br><sub>(Lightweight build)</sub> | Download the launcher & client [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) (4.6 MB) into an empty folder, double-click, and hit **准备并进入** to auto-download the 8 `.pak` packs (10.6 GiB); or pre-download `.pak` files from the [release page](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1) and click **选择资源包目录** | Win 10/11 x64 · D3D11 GPU · Tested on an AMD Radeon 780M iGPU laptop (32 GB RAM): ~18 FPS at default quality, ~30 FPS with `--quality 1` · **Simplified LOD meshes & pre-baked lighting for smooth real-time flight across all 33 regions (lower visual fidelity than the film & `.blend` files)** |
+
+### 🕹️ 5-Minute Quick Start (Windows Explorer)
+
+1. **Install & First Launch**: Put [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) in an empty folder (reserve **37 GiB** of free disk space) and double-click it.
+   - If **"Windows protected your PC"** pops up → click **"More info" → "Run anyway"** (we do not have a paid code-signing certificate, so SmartScreen prompts on first launch).
+   - Click **准备并进入** (*Prepare & Enter*). Your browser will download the 8 `.pak` asset packs (10.6 GiB total), then the app automatically verifies, unpacks, and spawns you at Hakurei Shrine. Subsequent launches work completely offline.
+2. **First Moves Inside Gensokyo** (spawning at Hakurei Shrine):
+   - **Look & Fly**: Hold **left/right mouse button + drag** to look around, `W A S D` to move, `Space` up, `Q` down, `Shift` to sprint; press **`T`** to land and walk on foot.
+   - **Jump Across 33 Regions**: Press **`Tab`** to open the world map, then click any location (or select with arrow keys and press `Enter`) to fly there.
+   - **Cross Realm Barriers**: Press **`N`** to highlight a nearby barrier → **`B`** to warp in front of the gate → fly forward with `W` (or press `E`).
+   - **Enter Rooms (2,863 interiors)**: Press **`L`** to open the room directory for the current region (type to filter), and click any room to step inside; hold `Shift` while clicking to follow the outdoor footpath in, and press **`Backspace`** to return.
+   - **Guided Scenic Cruise**: Press number keys **`1`–`9`** for 9 preset cross-region flight routes (e.g. `1` cruises from Human Village back to Hakurei Shrine along the Eastern Foothills); use the **mouse wheel** to adjust speed and **`X`** to retake manual control.
+   - **Boost FPS / Key Help**: Press **`F`** in-game to lower graphics quality (or launch with `--quality 1 --fps 30`); press **`H`** anytime for the key overlay.
 
 <details>
-<summary><b>⌨️ Expand: Explorer Controls & Blender Opening Tips</b></summary>
+<summary><b>⌨️ Expand: Full Key Reference & Blender Opening Tips</b></summary>
 
 <br>
 
@@ -142,7 +157,9 @@ This is the `v0.1.0` initial release; a few known boundaries up front:
 
 - **Layout & architectural choices**: Relative locations, terrain scale, and interior structures reflect our own spatial design rather than strict canon research. If a spot conflicts with official Touhou lore, feel free to open an [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) with screenshots or source references.
 - **Legacy corridor scene omitted from zips**: 7 shots in the short film (shots 20–22, 43–44, 51, 66) rely on an older Mirror-Water Corridor build that is not bundled in the `v0.1.0` `.blend` archives, though the converted space is walkable inside the Windows Explorer.
-- **Platform & hardware**: The real-time explorer currently runs on 64-bit Windows 10/11 only (Chinese in-app UI). Streaming speed and frame rate across large regions scale with GPU, RAM, and SSD throughput. For crashes or checksum failures, please attach your GPU model, OS version, and `--repair` console output in an Issue; code improvements are welcome via Pull Request.
+- **"Windows protected your PC" prompt on first launch**: Because the binary is not signed with a commercial code-signing certificate, Windows SmartScreen flags it on first run — click "More info → Run anyway". Full engine source is available under [`Engine/`](Engine/) if you prefer to audit and build from source with Python + Zig.
+- **Double-click does nothing, slow loading, or low FPS**: First confirm you downloaded `1.1.3` (which fixes silent startup exits on CPUs without AVX-512), and try launching with `./Play-Gensokyo.exe --quality 1 --fps 30` or pressing `F` in-game. On our test laptop (AMD Radeon 780M iGPU, 32 GB RAM), the process uses up to ~8.7 GB RAM plus ~7.9 GB shared system memory as VRAM.
+- **Platform & bug reports**: The explorer currently targets 64-bit Windows 10/11 (in-app UI is in Chinese). If crashes or checksum errors persist, please open an [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) with your CPU, GPU, RAM size, Windows version, and `--repair` console output; Pull Requests are welcome.
 
 ## License & Rights
 

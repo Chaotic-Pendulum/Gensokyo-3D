@@ -28,14 +28,29 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 
 ## ダウンロードと使い方
 
+> 🔧 **探索版を `1.1.3` に更新しました**：一部の PC でダブルクリックしても起動しない不具合を修正しました（汎用 x86-64 向けビルドに変更）。**旧版をダウンロード済みの方は 4.6 MB の [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) だけ差し替えれば OK** です（取得済みの `.pak` リソース8個の再ダウンロードは不要です）。
+
 | 公開データ | 入手先 | 動作環境・品質の違い |
 |:--|:--|:--|
 | **🎬 4K短編映像『花落之前』** | [単一ファイル 4K版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4) をダウンロード（3分20秒、Blender フル品質プロジェクトから Cycles でオフラインレンダリング。2.7 GB H.264 マスター版は[リリースページ](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · HEVC 対応のスマホ・PC でそのまま再生可能 |
 | **🧱 Blender フル品質プロジェクト**<br><sub>（動画・プレビュー画像と同品質）</sub> | まずは最小サイズの [鳥船遺跡](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) を試すか、下のサムネイルをクリックしてエリア別にダウンロード（[全35パッケージ一覧](Scenes/README.md)） | 29.6 MiB〜 · **動画内の高精細モデル＆Cycles 照明・マテリアルをそのまま収録**（レンダリング・東方MMDステージ変換・二次創作に利用可） · **Blender 5.2.1** が必要（4.x など旧バージョンでは開くと強制終了します） |
-| **🕹️ Windows リアルタイム探索版**<br><sub>（軽量化ビルド）</sub> | ランチャー兼本体の [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)（4.6 MB）を空フォルダに入れて起動し、**准备并进入** を押すと8個の `.pak` リソース（計 10.6 GiB）を自動取得。先に[リリースページ](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)から `.pak` を落として **选择资源包目录** で指定することも可能 | Win 10/11 x64 · D3D11 GPU · **全33エリアをリアルタイムで快適に飛び回れるよう、ポリゴン数とライティングを軽量化したビルドです（短編映像や `.blend` 元データより画質は抑えめ）** |
+| **🕹️ Windows リアルタイム探索版**<br><sub>（軽量化ビルド）</sub> | ランチャー兼本体の [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)（4.6 MB）を空フォルダに入れて起動し、**准备并进入** を押すと8個の `.pak` リソース（計 10.6 GiB）を自動取得。先に[リリースページ](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)から `.pak` を落として **选择资源包目录** で指定することも可能 | Win 10/11 x64 · D3D11 GPU · 実測：AMD Radeon 780M 内蔵GPUノート（32 GB メモリ）にて標準画質 約18 fps、`--quality 1` 起動時 約30 fps · **全33エリアをリアルタイムで飛び回れるよう軽量化したビルドです（短編映像や `.blend` 元データより画質は抑えめ）** |
+
+### 🕹️ 探索版 5分クイックスタート
+
+1. **インストールと初回起動**：空フォルダを作成し（ドライブの空き容量 **37 GiB** 以上推奨）、[`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) を入れてダブルクリックします。
+   - **「Windows によって PC が保護されました」** と表示されたら → **「詳細情報」→「実行」** をクリックしてください（商用コード署名証明書を未取得のため初回のみ表示されます）。
+   - ランチャーの **「准备并进入」** を押すと、既定のブラウザで8個の `.pak` リソース（計 10.6 GiB）が自動ダウンロードされ、検証・展開後に博麗神社へ入ります。次回以降はオフラインでそのまま起動できます。
+2. **入ったらまず試したい基本操作**（開始地点：博麗神社）：
+   - **見回す・飛ぶ**：**マウス左／右ボタンを押しながらドラッグ**で視点回転、`W A S D` で移動、`Space` で上昇、`Q` で下降、`Shift` で加速。**`T`** を押すと地上に降りて歩けます。
+   - **別のエリアへ移動（全33エリア）**：**`Tab`** で全体マップ（輿図）を開き、行きたい場所をクリック（または矢印キー＋`Enter`）すると直接移動します。
+   - **結界を越えて異界へ**：**`N`** で近くの結界を表示 → **`B`** で結界ゲート前へ移動 → `W` で前進して通過（または `E`）。
+   - **建物の中に入る（全2,863室）**：**`L`** で現在エリアの部屋一覧を開き（文字入力で検索可）、部屋をクリックすると室内へ入ります。`Shift` を押しながらクリックすると屋外の道順に沿って歩き、**`Backspace`** で元の場所に戻ります。
+   - **自動遊覧ルート**：数字キー **`1`〜`9`** で9本のエリア間ルートを自動巡航（例：`1` は人間の里から東麓山道を通って博麗神社へ巡航）。**マウスホイール**で速度調整、**`X`** でいつでも自由飛行に戻れます。
+   - **重いとき ／ 操作確認**：重い場合はゲーム内で **`F`** を押して画質を下げるか、`--quality 1 --fps 30` を付けて起動してください。キーを忘れたら **`H`** でいつでもヘルプを開けます。
 
 <details>
-<summary><b>⌨️ クリックして開く：探索版の操作キー ＆ Blender で開く際のヒント</b></summary>
+<summary><b>⌨️ クリックして開く：全キー操作一覧 ＆ Blender で開く際のヒント</b></summary>
 
 <br>
 
@@ -142,7 +157,9 @@ python Generators/torifune/export.py fig fig.obj         # 温室の絞め殺し
 
 - **地理配置と建築解釈**：各エリアの方角・山川のスケール・室内構造は当チーム独自の空間解釈に基づくもので、原作設定の厳密な考証ではありません。公式設定との食い違いに気づかれた方は、ぜひスクリーンショットや出典を添えて [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) で教えてください。
 - **旧版シーンの未同梱**：短編映像のうち7カット（第20–22、43–44、51、66カット）で使われている「鏡水回廊」は初期ビルド依存のため今回の `v0.1.0` `.blend` パッケージには含まれていませんが、変換済み空間は Windows 探索版の中で歩いて入れます。
-- **対応環境とパフォーマンス**：探索版は現在 64-bit Windows 10/11 のみ対応（UI は中国語）です。広域エリアの読み込み速度とフレームレートは GPU・メモリ・SSD 帯域に依存します。クラッシュや整合性エラーが出た場合は、GPU 型番・OS バージョン・`--repair` のコンソール出力を添えて Issue を立ててください。コード改善の Pull Request も歓迎します。
+- **初回起動時の「Windows によって PC が保護されました」表示**：商用コード署名証明書を取得していないため、初回起動時に Windows SmartScreen の確認画面が出ます。「詳細情報 → 実行」で起動できます（エンジンの全ソースコードは [`Engine/`](Engine/) に公開しており、Python + Zig で自己ビルドも可能です）。
+- **ダブルクリックしても反応がない ／ 動作が重い場合**：まず `1.1.3` 版の EXE であることをご確認ください（AVX-512 非対応 CPU で起動直後に終了する旧版の不具合を修正済み）。動作が重い場合は `./Play-Gensokyo.exe --quality 1 --fps 30` での起動、またはゲーム内で `F` キーによる画質変更をお試しください。AMD Radeon 780M 内蔵GPUノート（32 GB メモリ）での実測では、プロセス本体で約 8.7 GB のメモリ、さらに内蔵GPUの共有VRAMとして約 7.9 GB のシステムメモリを使用します。
+- **対応環境と不具合報告**：探索版は現在 64-bit Windows 10/11 対応（アプリ内 UI は中国語）です。起動不可やクラッシュが続く場合は、CPU・GPU 型番・メモリ容量・OS バージョン・`--repair` のコンソール出力を添えて [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) でお知らせください。Pull Request も歓迎します。
 
 ## ライセンスと権利表記
 

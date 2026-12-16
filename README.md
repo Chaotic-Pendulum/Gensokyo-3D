@@ -28,14 +28,29 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 
 ## 下载与使用
 
+> 🔧 **漫游版已更新至 `1.1.3`**：修复了部分电脑双击无反应的问题（改为通用 x86-64 编译）。**之前下过旧版的玩家只需重新下载 4.6 MB 的 [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) 覆盖原文件**，已下载的 8 个 `.pak` 资源包不用重下。
+
 | 内容 | 获取入口 | 环境与体积 |
 |:--|:--|:--|
 | **🎬 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，由 Blender 满配原版工程 Cycles 离线渲染；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直接播放 |
 | **🧱 Blender 满配原版工程**<br><sub>（视频与预览图同款）</sub> | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · **视频里的完整高精度模型与 Cycles 光影材质均在此处** · 需 **Blender 5.2.1** 打开（4.x 等旧版打开会闪退） |
-| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 · DX11 显卡 · **为保证 33 区无缝实时飞行流畅度，模型面数与光影均做了轻量化裁剪（画质低于短片与 `.blend` 原工程）** |
+| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 x64 · DX11 显卡 · 实测 AMD Radeon 780M 核显笔记本（32 GB 内存）默认画质约 18 帧，`--quality 1` 启动约 30 帧 · **为保 33 区无缝飞行流畅度，模型与光影均做了轻量化裁剪（画质低于短片与 `.blend` 原工程）** |
+
+### 🕹️ 漫游版 5 分钟上手
+
+1. **安装与首次启动**：新建一个空文件夹（建议所在盘预留 **37 GiB** 空间），放入 [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) 双击运行。
+   - 若弹出蓝框 **「Windows 已保护你的电脑」** → 点 **「更多信息」→「仍要运行」**（未购买商业代码签名证书，首次运行均会提示）。
+   - 点 **「准备并进入」**，浏览器会自动下载 8 个 `.pak` 资源包（共 10.6 GiB），下完自动校验解包进入博丽神社；此后双击即可离线游玩。
+2. **进场先试这几下**（出生在博丽神社）：
+   - **环视与飞行**：按住**鼠标左/右键拖动**看四周，`W A S D` 移动，`空格` 上升，`Q` 下降，`Shift` 冲刺加速；按 **`T`** 落回地面步行。
+   - **跨区传送（33 区）**：按 **`Tab`** 打开全图舆图，鼠标点击任意地点（或方向键选中按 `Enter`）直接飞过去。
+   - **穿结界去异界**：按 **`N`** 标出附近结界 → 按 **`B`** 飞到结界门前 → 按 `W` 向前穿过（或按 `E`）。
+   - **推门进屋（2,863 间）**：按 **`L`** 打开当前区域的房间门牌簿（可直接打字搜索房名），点击任一房间即进入室内；按住 `Shift` 点击可沿门外路径走进去，按 **`Backspace`**（退格键）返回上一处。
+   - **自动观光巡航**：按数字键 **`1`～`9`** 体验 9 条预设跨区航线（如按 `1` 从人间之里沿东麓山道飞回神社），**滚轮**调巡航速度，按 **`X`** 随时接管自由飞行。
+   - **降画质 / 查按键**：画面卡顿按 **`F`** 切换画质档位（或在命令行加 `--quality 1 --fps 30` 启动）；忘了按键随时按 **`H`**。
 
 <details>
-<summary><b>⌨️ 展开查看：漫游版操作按键 & Blender 打开提示</b></summary>
+<summary><b>⌨️ 展开查看：完整按键速查表 & Blender 打开提示</b></summary>
 
 <br>
 
@@ -142,7 +157,9 @@ python Generators/torifune/export.py fig fig.obj         # 导出温室绞榕：
 
 - **方位与建筑取舍**：各地点的相对方位、山川尺度和室内结构是我们自己的空间推演，不能当作原作地理考据；和官方设定对不上的地方，欢迎提 [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) 附上原作截图或设定出处。
 - **旧版工程未打包**：短片中 7 个镜头（第 20–22、43–44、51、66 镜）用到的镜水回廊依赖早期旧工程，未收入本次 `v0.1.0` 的 `.blend` 压缩包，但在 Windows 漫游版里可以正常走进去。
-- **平台与性能**：漫游版目前只支持 Windows 10/11（中文界面），大区块加载速度与帧率吃显卡、内存和固态硬盘读写。遇到闪退或校验报错，提 Issue 时请带上显卡型号、系统版本和 `--repair` 的终端输出；代码改进直接提 Pull Request。
+- **首次双击弹出「Windows 已保护你的电脑」**：项目未购买商业代码签名证书，Windows SmartScreen 首次拦截属正常现象，点「更多信息 → 仍要运行」即可；全部引擎源码公开在 [`Engine/`](Engine/) 目录，也可自行用 Python + Zig 编译。
+- **双击无反应、进场慢或卡顿严重**：请先确认下载的是 `1.1.3` 版 EXE（修复了旧版在不支持 AVX-512 的 CPU 上静默退出的问题），显卡吃力可加 `--quality 1 --fps 30` 启动或在游戏内按 `F` 降档。在 AMD Radeon 780M 核显笔记本（32 GB 内存）上实测：游戏进程约占 8.7 GB 内存，核显另借用约 7.9 GB 共享内存作显存。
+- **平台与排障反馈**：漫游版目前支持 64 位 Windows 10/11（中文界面）。若仍遇到无法启动、闪退或校验报错，提 [Issue](https://github.com/Chaotic-Pendulum/Gensokyo-3D/issues/new) 时请附上 CPU、显卡型号、内存大小、系统版本及 `--repair` 的终端输出；代码改进欢迎直接提 Pull Request。
 
 ## 许可与权利声明
 
