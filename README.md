@@ -6,7 +6,7 @@
 
 ### 零手捏模型 · [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) 写代码生成的完整 3D 东方幻想乡
 
-从博丽神社、人间之里、红魔馆一路飞到月之都——**33 处区域**无缝连通、**2,863 间房屋**可推门走入，代码、**35 个 Blender 工程**与 Windows 实时漫游版全部开源。
+从博丽神社、人间之里、红魔馆一路飞到月之都——**33 处区域**无缝连通、**2,863 间室内**可进屋浏览，代码、**35 个 Blender 工程**与 Windows 实时漫游版全部开源。
 
 <p><a href="https://github.com/Chaotic-Pendulum/Gensokyo-3D/stargazers"><img src="Gallery/star-cn.svg" alt="⭐ 喜欢这个项目，请点亮右上角 Star 支持我们，第一时间接收新场景更新 ⭐" width="720"></a></p>
 
@@ -34,9 +34,14 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 |:--|:--|:--|
 | **🎬 4K 短片《花落之前》** | 下载 [单文件 4K 版](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/film-4k-v1.0/Gensokyo-Before-the-Petals-Fall-4K.mp4)（3 分 20 秒，由 Blender 满配原版工程 Cycles 离线渲染；H.264 母版见[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/film-4k-v1.0)） | 435 MB · 支持 HEVC 的手机或电脑直接播放 |
 | **🧱 Blender 满配原版工程**<br><sub>（视频与预览图同款）</sub> | 先下载最小的 [鸟船遗迹](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/v0.1.0/W22-Trojan-Green-Asteroid.zip) 查看，或点下方任意预览图按处下载（[全部 35 个包目录](Scenes/README.md)） | 29.6 MiB 起 · **视频里的完整高精度模型与 Cycles 光影材质均在此处** · 需 **Blender 5.2.1** 打开（4.x 等旧版打开会闪退） |
-| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.6/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 x64 · DX11 显卡 · 实测 AMD Radeon 780M 核显笔记本（32 GB 内存）默认「流畅」档约 30 帧（按 `F` 切「轻盈」约 48 帧、切最高「电影」档约 18 帧） · **为保 33 区无缝飞行流畅度，模型与光影均做了轻量化裁剪（画质低于短片与 `.blend` 原工程）** |
+| **🕹️ Windows 实时漫游版**<br><sub>（画质精简版）</sub> | 下载启动器兼本体 [Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.6/Play-Gensokyo.exe)（4.6 MB）放进空文件夹，双击点 **准备并进入** 自动拉取 8 个 `.pak` 资源包（共 10.6 GiB）——**8 个 `.pak` 分卷包即完整全图（已含全部 33 处区域 + 2,863 间室内，仅因 GitHub 单文件 2 GB 限制拆分为 8 卷，须全部下齐）**；也可去[发行页](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)提前下好 `.pak` 再点 **选择资源包目录** | Win 10/11 x64 · DX11 显卡 · 实测 AMD Radeon 780M 核显笔记本（32 GB 内存）默认「流畅」档约 30 帧（按 `F` 切「轻盈」约 48 帧、切最高「电影」档约 18 帧） · **为保 33 区无缝飞行流畅度，模型与光影均做了轻量化裁剪；需要未减面的视频同款高精度模型与材质，请下载上方 35 个 Blender 满配原版工程包** |
 
 ### 🕹️ 漫游版 5 分钟上手
+
+> 💡 **觉得飞两下就逛完了、场景像沙盘？用这三招打开完整地图**：
+> - **按 `T` 切真人身高步行（`1.66 m/s`）**：空中高速飞掠几秒就会跨过整座山头，到景点后按 **`T` 落地慢慢走石阶、逛庭院**，建筑真实比例立刻出来。
+> - **按 `L` 进 2,863 间室内看细节**：每到一处按 **`L` 打开门牌簿**（旧都 1,917 间 / 畜生界 224 间 / 人里 199 间 / 妖怪之山 122 间 / 红魔馆 103 间），**点击房名直达屋内**（按住 `Shift` 点击可沿门外路径走入；**进屋后按 `T` 可在室内慢走防穿墙**，按 `Backspace` 返回）。
+> - **按 `Tab` 与 `N → B` 跑齐 33 处区域**：按 **`Tab`** 打开舆图直达 33 处地表与地底区域，按 **`N → B`** 穿 25 对结界往返冥界、月都、天界与旧作魔界。
 
 1. **安装与首次启动**：新建一个空文件夹（建议所在盘预留 **37 GiB** 空间），放入 [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.6/Play-Gensokyo.exe) 双击运行。
    - 若弹出蓝框 **「Windows 已保护你的电脑」** → 点 **「更多信息」→「仍要运行」**（未购买商业代码签名证书，首次运行均会提示）。
@@ -46,7 +51,7 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
    - **落地防穿模步行 & 二段跳**：按 **`T`** 落到地面步行（带地面与墙石碰撞；即使不慎飞入地下按 `T` 也会自动托回地面）。默认步速 **`1.66 m/s`**（按住 `Shift` 快走 **`3.94 m/s`**，步行时**滑滚轮**也可微调步速）；被石头或栏杆挡住时按 **`空格` 跳跃**（连按两下 **`空格`** 可二段跳翻越高石），想重新飞天再按 **`T`** 起飞。
    - **跨区传送（33 区）**：按 **`Tab`** 打开全图舆图，鼠标点击任意地点（或方向键选中按 `Enter`）直接飞过去。
    - **穿结界去异界**：按 **`N`** 标出附近结界 → 按 **`B`** 到结界门前 → 按 `W` 向前走入或飞过光环（也可按 `E` 过门；步行穿门后继续保持步行）。
-   - **推门进屋（2,863 间）**：按 **`L`** 打开当前区域的房间门牌簿（可直接打字搜索房名），点击任一房间即进入室内；按住 `Shift` 点击可沿门外路径走进去，按 **`Backspace`**（退格键）返回上一处。
+   - **门牌直达室内（2,863 间）**：按 **`L`** 打开当前区域的房间门牌簿（可直接打字搜索房名，按 `Tab` 切换分类），点击任一房名即直达室内，按住 `Shift` 点击可沿门外路径走进去；进屋后按 **`T`** 可在屋内慢走看陈设，按 **`Backspace`**（退格键）返回上一处。
    - **自动观光巡航**：按数字键 **`1`～`9`** 体验 9 条预设跨区航线（如按 `1` 从人间之里沿东麓山道飞回神社），**滚轮**调巡航速度，按 **`X`** 随时接管自由飞行。
    - **切换画质 / 查按键**：默认以「流畅」档启动，按 **`F`** 可在四档画质（`轻盈 / 流畅 / 精细 / 电影`）间循环切换（独显玩家可切「精细 / 电影」，核显想更顺可切「轻盈」）；按 **`P`** 看帧率，忘了按键随时按 **`H`**。
 
