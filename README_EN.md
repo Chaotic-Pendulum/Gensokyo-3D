@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/d90c6b98-1a29-41f4-97be-72c7412b3ff3
 
 1. **Install & First Launch**: Put [`Play-Gensokyo.exe`](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.3/Play-Gensokyo.exe) in an empty folder (reserve **37 GiB** of free disk space) and double-click it.
    - If **"Windows protected your PC"** pops up → click **"More info" → "Run anyway"** (we do not have a paid code-signing certificate, so SmartScreen prompts on first launch).
-   - Click **准备并进入** (*Prepare & Enter*). Your browser will download the 8 `.pak` asset packs (10.6 GiB total), then the app automatically verifies, unpacks, and spawns you at Hakurei Shrine. Subsequent launches work completely offline.
+   - Click **准备并进入** (*Prepare & Enter*). Your browser will download the 8 `.pak` asset packs (10.6 GiB total), then the app automatically verifies and unpacks them (~3–5 min on first install) before spawning you at Hakurei Shrine. Subsequent launches work completely offline — **expect ~30 seconds to 2.5 minutes on the loading screen** while 33 regions index from SSD (it is not frozen; wait for the bar to finish).
 2. **First Moves Inside Gensokyo** (spawning at Hakurei Shrine):
    - **Look & Fly**: Hold **left/right mouse button + drag** to look around, `W A S D` to move, `Space` up, `Q` down, `Shift` to sprint; press **`T`** to land and walk on foot.
    - **Jump Across 33 Regions**: Press **`Tab`** to open the world map, then click any location (or select with arrow keys and press `Enter`) to fly there.
