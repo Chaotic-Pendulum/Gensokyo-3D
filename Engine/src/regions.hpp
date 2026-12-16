@@ -15,7 +15,7 @@ inline Camera through(const Portal& door,Camera camera){
     return camera;
 }
 inline Camera threshold(const Portal& door,float offset=2.55f){
-    Camera c;c.p=door.entry-door.heading*offset;c.yaw=departure(door);c.pitch=-.10f;return c;
+    Camera c;c.p=door.entry-door.heading*offset;c.yaw=departure(door);c.pitch=0.f;return c;
 }
 struct Seam{int a,b;V3 p;V3 axis{};float width=3.f;};
 struct Path3{

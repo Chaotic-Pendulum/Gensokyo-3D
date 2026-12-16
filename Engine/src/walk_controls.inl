@@ -75,26 +75,64 @@
                 float prevZ=walker.feet.z;
                 jumpVel-=11.5f*dt;
                 float nextZ=prevZ+jumpVel*dt;
-                float r=(walker.interactive&&!walker.blocked(walker.feet,OnFoot::walkRadius))?OnFoot::walkRadius:OnFoot::radius;
-                if(jumpVel>0.f&&walker.blocked({walker.feet.x,walker.feet.y,nextZ},r)){
-                    nextZ=prevZ;jumpVel=0.f;
-                }
-                walker.feet.z=nextZ;
-                auto traveled=walker.moveAir(velocity*dt);
-                if(traveled>.0001f)++footSteps;
-                if(jumpVel<=0.f){
-                    V3 above{walker.feet.x,walker.feet.y,prevZ};
-                    float floorZ=walker.support(above,OnFoot::rise*.75f,max(.08f,prevZ-nextZ)+.15f);
-                    if(floorZ>-2000.f&&nextZ<=floorZ+.03f&&!walker.blocked({walker.feet.x,walker.feet.y,floorZ},OnFoot::radius)){
+                float r=(walker.interactive&&!walker.blockedBand(walker.feet,OnFoot::walkRadius,.04f))?OnFoot::walkRadius:OnFoot::radius;
+                if(jumpVel>0.f){
+                    if(walker.blockedBand({walker.feet.x,walker.feet.y,nextZ},r,.05f)){
+                        nextZ=prevZ;jumpVel=0.f;
+                    }
+                    walker.feet.z=nextZ;
+                    auto traveled=walker.moveAir(velocity*dt);
+                    if(traveled>.0001f)++footSteps;
+                    // Uphill clamp during ascent: never allow feet below walkable grass surface at the new XY.
+                    float upFloor=walker.footprintSupport(walker.feet,OnFoot::rise+.12f,.05f);
+                    if(upFloor>walker.feet.z)walker.feet.z=upFloor;
+                }else{
+                    // Move horizontally first at prevZ, then sweep vertically down to nextZ.
+                    auto traveled=walker.moveAir(velocity*dt);
+                    if(traveled>.0001f)++footSteps;
+                    float highZ=max(prevZ,walker.feet.z);
+                    V3 above{walker.feet.x,walker.feet.y,highZ};
+                    float sweepDown=max(.12f,highZ-nextZ)+.24f;
+                    float floorZ=walker.footprintSupport(above,OnFoot::rise+.22f,sweepDown);
+                    if(floorZ>-2000.f&&nextZ<=floorZ+.035f){
                         walker.feet.z=floorZ;
-                        jumping=false;jumpCount=0;jumpVel=0.f;safeFeet=walker.feet;
-                    }else if(nextZ<safeFeet.z-45.f&&walker.support(above,.5f,220.f)<-2000.f){
-                        releaseFooting();notify(L"下方无地面，已切换到自由飞行");return;
+                        jumping=false;jumpCount=0;jumpVel=0.f;
+                        if(!walker.blocked(walker.feet,OnFoot::radius))safeFeet=walker.feet;
+                    }else if(walker.blockedBand({walker.feet.x,walker.feet.y,nextZ},OnFoot::radius,.02f)){
+                        // Landed on a steep (>47 deg) bank or pitched roof: slide downhill instead of passing through.
+                        bool slid=false;
+                        for(int d=0;d<8;++d){
+                            float a=d*pi/4.f;
+                            V3 nudge{walker.feet.x+cosf(a)*.11f,walker.feet.y+sinf(a)*.11f,nextZ+.03f};
+                            if(walker.footprintSupport(nudge,OnFoot::rise+.2f,220.f)>-2000.f&&
+                               !walker.blockedBand(nudge,OnFoot::radius,.02f)){
+                                walker.feet=nudge;jumpVel=max(jumpVel,-3.2f);slid=true;break;
+                            }
+                        }
+                        if(!slid){
+                            walker.feet.z=highZ;
+                            float settleZ=walker.footprintSupport(above,OnFoot::rise+.3f,1.2f);
+                            if(settleZ>-2000.f)walker.feet.z=settleZ;
+                            else walker.feet=safeFeet;
+                            jumping=false;jumpCount=0;jumpVel=0.f;
+                        }
+                    }else{
+                        walker.feet.z=nextZ;
                     }
                 }
             }else{
                 auto traveled=walker.move(velocity*dt);
                 if(traveled>.0001f){++footSteps;safeFeet=walker.feet;}
+            }
+            // Ultimate underground guardrail: if no floor exists anywhere below feet, lock back onto surface or safeFeet.
+            if(walker.footprintSupport(walker.feet,.12f,220.f)<-2000.f){
+                float surfZ=walker.lowestSupport(walker.feet,.01f,35.f);
+                if(surfZ>-2000.f&&!walker.blocked({walker.feet.x,walker.feet.y,surfZ},OnFoot::radius)){
+                    walker.feet.z=surfZ;
+                }else{
+                    walker.feet=safeFeet;
+                }
+                jumping=false;jumpCount=0;jumpVel=0.f;
             }
             float height=walker.feet.z+OnFoot::eyeHeight;
             float eye=last.z+(height-last.z)*(1.f-expf(-dt*(jumping?28.f:18.f)));

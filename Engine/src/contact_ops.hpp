@@ -117,8 +117,8 @@ struct OnFoot {
         }
         return total;
     }
-    static bool overlap(V3 a,V3 b,V3 c,V3 p,float width){
-        V3 lower=p+V3{-width,-width,rise+.009f},upper=p+V3{width,width,height};
+    static bool overlapBand(V3 a,V3 b,V3 c,V3 p,float width,float zLow,float zHigh=height){
+        V3 lower=p+V3{-width,-width,zLow},upper=p+V3{width,width,zHigh};
         V3 mn=lo(lo(a,b),c),mx=hi(hi(a,b),c);
         if(mn.x>=upper.x||mx.x<=lower.x||mn.y>=upper.y||mx.y<=lower.y||mn.z>=upper.z||mx.z<=lower.z)return false;
         V3 original[3]={a,b,c},temp[5],poly[7];
@@ -136,17 +136,35 @@ struct OnFoot {
         }
         return above!=below;
     }
-    bool blocked(V3 foot,float width=radius)const{
+    static bool overlap(V3 a,V3 b,V3 c,V3 p,float width){
+        return overlapBand(a,b,c,p,width,rise+.009f,height);
+    }
+    bool blockedBand(V3 foot,float width,float zLow,float zHigh=height)const{
         bool touched=false;
         for(auto* layer:active){
-            layer->visit(foot+V3{-width,-width,rise+.009f},foot+V3{width,width,height},
+            layer->visit(foot+V3{-width,-width,zLow},foot+V3{width,width,zHigh},
                 [&](V3 a,V3 b,V3 c){
-                    if(overlap(a,b,c,foot,width))touched=true;
+                    if(overlapBand(a,b,c,foot,width,zLow,zHigh))touched=true;
                     return !touched;
                 });
             if(touched)break;
         }
         return touched;
+    }
+    bool blocked(V3 foot,float width=radius)const{
+        return blockedBand(foot,width,rise+.009f,height);
+    }
+    float footprintSupport(V3 p,float maxUp,float maxDown)const{
+        float best=support(p,maxUp,maxDown);
+        static constexpr float offs[8][2]={
+            {.11f,0},{-.11f,0},{0,.11f},{0,-.11f},
+            {.08f,.08f},{.08f,-.08f},{-.08f,.08f},{-.08f,-.08f}
+        };
+        for(auto& o:offs){
+            float z=support({p.x+o[0],p.y+o[1],p.z},maxUp,maxDown);
+            if(z>best)best=z;
+        }
+        return best;
     }
     float lowestSupport(V3 p,float minUp,float maxUp)const{
         float lower=p.z+minUp,upper=p.z+maxUp;
@@ -188,7 +206,7 @@ struct OnFoot {
     }
     bool landInteractive(V3 camera){
         V3 origin=camera-V3{0,0,eyeHeight};
-        static constexpr float radii[7]={.32f,.72f,1.25f,1.95f,2.90f,4.20f,6.00f};
+        static constexpr float radii[9]={.32f,.72f,1.25f,1.95f,2.90f,4.20f,6.00f,9.20f,13.80f};
         auto sample=[&](int j){
             V3 test=origin;
             if(j){
@@ -199,7 +217,7 @@ struct OnFoot {
             return test;
         };
         for(float r:{walkRadius,radius}){
-            int limitJ=(r==walkRadius)?57:33;
+            int limitJ=(r==walkRadius)?73:49;
             for(int j=0;j<limitJ;j++){
                 V3 test=sample(j);
                 float z=support(test,1.35f,450.f);
@@ -210,7 +228,7 @@ struct OnFoot {
         }
         // Rescue when free-flight camera dipped below terrain: search upward for the lowest clear surface.
         for(float r:{walkRadius,radius}){
-            for(int j=0;j<57;j++){
+            for(int j=0;j<73;j++){
                 V3 test=sample(j);
                 float curMin=.45f;
                 for(int layerTry=0;layerTry<4;++layerTry){
@@ -270,13 +288,25 @@ struct OnFoot {
     float moveAir(V3 delta){
         delta.z=0;
         float length=len(delta);if(length<.00005f)return 0.f;
-        float r=(interactive&&!blocked(feet,walkRadius))?walkRadius:radius;
-        int n=clamp(int(ceilf(length/.055f)),1,16);
+        float r=(interactive&&!blockedBand(feet,walkRadius,.04f))?walkRadius:radius;
+        int n=clamp(int(ceilf(length/.045f)),1,20);
         V3 tick=delta/float(n);auto initial=feet;
         auto tryAir=[&](V3 d){
             V3 cand=feet+d;
-            if(blocked(cand,r))return false;
-            feet=cand;return true;
+            // Reject moving over absolute void (outside the world mesh) so jumping never drops beneath the map.
+            if(footprintSupport(cand,rise+.2f,220.f)<-2000.f)return false;
+            // Full-body check down to +3 cm above soles prevents tunneling through steep (>47 deg) grass banks.
+            if(!blockedBand(cand,r,.03f)){
+                float gz=footprintSupport(cand,rise*.5f,.02f);
+                if(gz>cand.z)cand.z=gz;
+                feet=cand;return true;
+            }
+            // If shins touched a walkable uphill slope or boulder lip, step smoothly onto it.
+            float gz=footprintSupport(cand,rise+.06f,.04f);
+            if(gz>cand.z&&gz<=cand.z+rise+.06f&&!blockedBand({cand.x,cand.y,gz},r,.06f)){
+                cand.z=gz;feet=cand;return true;
+            }
+            return false;
         };
         for(int i=0;i<n;i++){
             if(tryAir(tick))continue;

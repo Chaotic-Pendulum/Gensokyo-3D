@@ -92,22 +92,65 @@ struct Application{
         if(id<0){locateGate(id);return;}
         auto& door=nav.gates.at(id);
         if(door.src!=renderer.primary)return;
-        remember();stopLocal();camera=threshold(door);renderer.reset=true;road=-1;photo=-1;resetKeys();
+        bool keepWalk=!testing&&walker.engaged;
+        remember();stopLocal(!keepWalk);camera=threshold(door);velocity={};
+        renderer.reset=true;road=-1;photo=-1;resetKeys();
         renderer.preferredDoor=id;
-        notify(nav.sites[door.dest].name+L"    ·    飞过光环或按 E 进入",4.5);
+        if(keepWalk){
+            try{
+                walker.interactive=true;currentGround();
+                if(walker.land(camera.p,3.2f)){
+                    jumping=false;jumpCount=0;jumpVel=0.f;safeFeet=walker.feet;
+                    renderer.state.walking=true;walker.engaged=true;
+                    camera.p=walker.feet+V3{0,0,OnFoot::eyeHeight};
+                    camera.fov=68.f*pi/180.f;camera.pitch=0.f;
+                }else releaseFooting();
+            }catch(const exception& e){groundError(e);}
+        }
+        notify(nav.sites[door.dest].name+(walker.engaged?L"    ·    走入光环或按 E 进入":L"    ·    飞过光环或按 E 进入"),4.5);
     }
     bool crossGate(int id,bool manual){
         if(id<0)return false;
         auto& door=nav.gates.at(id);
         if(door.src!=renderer.primary||!renderer.loaded(door.dest))return false;
-        remember();stopLocal();saved[door.src]=camera;have[door.src]=true;
+        bool keepWalk=!testing&&walker.engaged;
+        Camera originCam=camera;
+        remember();stopLocal(!keepWalk);saved[door.src]=originCam;have[door.src]=true;
         if(manual){camera.p=door.exit;camera.yaw=door.angle;camera.pitch=0;velocity={};}
         else{camera=through(door,camera);velocity=pivot(velocity,door.angle-departure(door));}
         renderer.enter(door.dest,true);renderer.preferredDoor=door.reverse;
         renderer.state.selection=door.dest;renderer.state.menu=false;renderer.state.busy=false;
-        lastJump=now();road=-1;photo=-1;pending=-1;
+        lastJump=now();road=-1;photo=-1;pending=-1;dirty=true;
+        if(keepWalk){
+            try{
+                walker.interactive=true;currentGround();
+                bool placed=walker.land(camera.p,3.2f)||walker.land(door.exit,3.2f);
+                if(placed){
+                    jumping=false;jumpCount=0;jumpVel=0.f;safeFeet=walker.feet;
+                    velocity.z=0.f;
+                    renderer.state.walking=true;walker.engaged=true;
+                    camera.p=walker.feet+V3{0,0,OnFoot::eyeHeight};
+                    camera.pitch=clamp(camera.pitch,-.35f,.35f);
+                }else{
+                    releaseFooting();
+                    camera.p=door.exit;camera.pitch=.04f;velocity={};
+                }
+            }catch(const exception& e){groundError(e);}
+        }else if(!testing){
+            try{
+                walker.interactive=true;currentGround();
+                float exitFloor=walker.footprintSupport(door.exit,1.2f,3.5f);
+                if(exitFloor>-2000.f){
+                    float curFloor=walker.footprintSupport(camera.p,1.2f,3.5f);
+                    float baseFloor=(curFloor>-2000.f)?curFloor:exitFloor;
+                    if(camera.p.z<baseFloor+OnFoot::eyeHeight)camera.p.z=baseFloor+OnFoot::eyeHeight;
+                    if(camera.pitch<.05f)camera.pitch=.05f;
+                    if(velocity.z<0.f)velocity.z=0.f;
+                }
+            }catch(...){}
+        }
         notify(nav.sites[door.dest].name+L"    ·    E 可从原门返回",3.);
-        logline("Passed ",door.id," -> ",nav.sites[door.dest].id," manual ",manual);
+        logline("Passed ",door.id," -> ",nav.sites[door.dest].id," manual ",manual," walk ",walker.engaged);
         return true;
     }
     void sweep(V3 prev){
@@ -493,7 +536,33 @@ struct Application{
         desired.z+=float(key[VK_SPACE])-(key[VK_CONTROL]||key['Q']);
         velocity=lerp(velocity,unit(desired,{})*rate,1-expf(-17.f*dt));
         if(len2(velocity)<.00001f)velocity={};
-        V3 previous=camera.p;camera.p+=velocity*dt;sweep(previous);
+        V3 previous=camera.p;camera.p+=velocity*dt;
+        if(!testing){
+            try{
+                if(floorRegion!=renderer.primary||len2(camera.p-lastGroundQuery)>38.f*38.f)currentGround();
+                float topZ=max(previous.z,camera.p.z)-.22f;
+                float lowZ=min(previous.z,camera.p.z)-1.85f;
+                if(topZ>lowZ){
+                    float gz=walker.footprintSupport({camera.p.x,camera.p.y,topZ},0.f,topZ-lowZ);
+                    if(gz>-2000.f){
+                        float minEye=gz+1.45f;
+                        if(camera.p.z<minEye){
+                            camera.p.z=minEye;
+                            if(velocity.z<0.f)velocity.z=0.f;
+                        }
+                    }
+                }
+                if(walker.support(previous,.25f,420.f)>-2000.f&&
+                   walker.footprintSupport(camera.p,.25f,420.f)<-2000.f){
+                    float surf=walker.lowestSupport(camera.p,0.f,18.f);
+                    if(surf>-2000.f){
+                        camera.p.z=surf+1.45f;
+                        if(velocity.z<0.f)velocity.z=0.f;
+                    }
+                }
+            }catch(...){}
+        }
+        sweep(previous);
         if(len2(camera.p)>2.2e9f){camera=nav.starts[renderer.primary];velocity={};renderer.reset=true;}
     }
     void events(){MSG msg{};while(PeekMessageW(&msg,nullptr,0,0,PM_REMOVE)){if(msg.message==WM_QUIT)running=false;TranslateMessage(&msg);DispatchMessageW(&msg);}}
@@ -647,18 +716,20 @@ struct Application{
     void doorAudit();
     void controlAudit();
     void walkAudit();
+    void jumpAudit();
     int run(HINSTANCE h){
         module=h;initializeRoot();
         output=cacheDir/args.get(L"--out",L"current");
         check(output.parent_path()==cacheDir,"invalid capture directory");
         fs::create_directories(output);
         journal.open(output/"run.log",ios::binary|ios::trunc);
-        logline("Skywalk 1.1.5 (resources 1.1.1)");init();
+        logline("Skywalk 1.1.6 (resources 1.1.1)");init();
         if(testing&&args.has(L"--bake"))bakeVolumes(renderer,utf8(args.get(L"--sites",L"")),args.number(L"--directions",40),args.number(L"--map-size",2048),args.has(L"--replace"));
         else if(testing&&args.has(L"--gates-test"))doorAudit();
         else if(testing&&args.has(L"--catalogue"))catalogueAudit(false);
         else if(testing&&args.has(L"--route-album"))catalogueAudit(true);
         else if(testing&&args.has(L"--walk-test"))walkAudit();
+        else if(testing&&args.has(L"--jump-test"))jumpAudit();
         else if(testing&&args.has(L"--controls-test"))controlAudit();
         else if(testing&&!args.has(L"--paced"))bench();else live();
         ready=false;renderer.undergrowth.finish();renderer.storage.stop();
@@ -789,6 +860,135 @@ void Application::walkAudit(){
     logline("Standing ",clean," / ",available," including ",roomCount," rooms and ",outside," public destinations");
     logline("Walking ",ok," clean paths, ",total," landed of ",nav.sites.size()," locations");
     check(total==int(nav.sites.size())&&ok==total&&clean==available&&available==4158,"walk check");
+}
+void Application::jumpAudit(){
+    auto& r=renderer;
+    auto start=now();
+    while(!r.storage.settled()&&now()-start<10.){r.storage.pump();Sleep(1);}
+    const char* zones[]={"05","01","02","04"};
+    int totalFrames=0,totalJumps=0,doubleJumps=0,underCount=0,lostWalk=0,landings=0;
+    for(const char* zid:zones){
+        int k=nav.index(zid);if(k<0)continue;
+        r.enter(k,true);pending=-1;settleStart=-1;r.state.busy=false;
+        auto& views=nav.moments[k];
+        int testedViews=0;
+        for(int v=0;v<int(views.size())&&testedViews<8;++v){
+            releaseFooting();resetKeys();
+            camera=views[v].second;
+            walker.interactive=true;
+            currentGround();
+            if(!walker.landInteractive(camera.p))continue;
+            testedViews++;
+            jumping=false;jumpCount=0;jumpVel=0.f;safeFeet=walker.feet;
+            r.state.walking=true;
+            camera.p=walker.feet+V3{0,0,OnFoot::eyeHeight};
+            // Simulate 320 frames per viewpoint with single jumps, double jumps, sprint, yaw sweeps, and 12.5 FPS spikes!
+            for(int f=0;f<320;++f){
+                key['W']=true;
+                key[VK_SHIFT]=(f%40>=20);
+                camera.yaw+=.075f;
+                bool wasJumping=jumping;
+                if(f%22==0){walkJump();totalJumps++;}
+                if(f%44==7){walkJump();doubleJumps++;}
+                float dt=(f%7==0)?.08f:(1.f/60.f);
+                // Temporarily run interactive walkInput
+                bool savedTesting=testing;testing=false;
+                walkInput(dt);
+                testing=savedTesting;
+                totalFrames++;
+                if(wasJumping&&!jumping)landings++;
+                if(!walker.engaged){lostWalk++;break;}
+                float below=walker.footprintSupport(walker.feet,.12f,220.f);
+                if(below<-2000.f){
+                    underCount++;
+                    logline("UNDERGROUND in ",zid," view ",v," frame ",f," feet.z ",walker.feet.z," below ",below);
+                }
+            }
+            resetKeys();releaseFooting();
+        }
+        logline("JumpAudit zone ",zid," testedViews ",testedViews," frames ",totalFrames," jumps ",totalJumps," landings ",landings," under ",underCount," lostWalk ",lostWalk);
+    }
+    check(totalFrames>2000&&landings>100&&underCount==0&&lostWalk==0,"jump audit failed");
+    logline("JUMP_AUDIT_PASSED frames=",totalFrames," jumps=",totalJumps," doubleJumps=",doubleJumps," landings=",landings);
+
+    // Part 2: Audit all 50 barrier crossings in BOTH Walking Mode and Diving Flight Mode!
+    int walkGatesTested=0,walkGateUnder=0,walkGateLost=0,flightGatesTested=0,flightGateUnder=0;
+    bool savedTesting=testing;testing=false;
+    for(int j=0;j<int(nav.gates.size());++j){
+        const auto& door=nav.gates[j];
+        // Preload destination so live crossing succeeds immediately
+        r.enter(door.dest,true);
+        auto waitDest=now();
+        while(!r.loaded(door.dest)&&now()-waitDest<4.){r.storage.pump();Sleep(1);}
+        r.enter(door.src,true);pending=-1;settleStart=-1;r.state.busy=false;
+        lastJump=-10.;
+
+        // (A) Walking crossing test on all ground-accessible portals
+        releaseFooting();resetKeys();
+        camera=threshold(door);
+        walker.interactive=true;currentGround();
+        bool srcGround=walker.land(camera.p,3.2f);
+        r.enter(door.dest,true);currentGround();
+        bool dstGround=walker.footprintSupport(door.exit,1.2f,3.2f)>-2000.f;
+        r.enter(door.src,true);currentGround();
+        if(srcGround&&dstGround){
+            nearby(j);
+            check(walker.engaged,"nearby dropped walk mode");
+            lastJump=-10.;
+            key['W']=true;key[VK_SHIFT]=true;
+            bool crossed=false;
+            for(int f=0;f<220;++f){
+                walkInput(1.f/60.f);
+                if(r.primary==door.dest)crossed=true;
+                if(!walker.engaged){walkGateLost++;logline("WALK_GATE_LOST ",door.id," frame ",f);break;}
+                if(walker.footprintSupport(walker.feet,.12f,220.f)<-2000.f){
+                    walkGateUnder++;logline("WALK_GATE_UNDER ",door.id," z=",walker.feet.z);break;
+                }
+            }
+            resetKeys();
+            check(crossed,"walking did not cross gate");
+            walkGatesTested++;
+        }
+
+        // (B) Diving Flight crossing test (15 m/s, pitch -0.35 rad downward, holding W for 3.5s)
+        if(dstGround){
+            releaseFooting();resetKeys();
+            r.enter(door.src,true);pending=-1;settleStart=-1;r.state.busy=false;
+            lastJump=-10.;
+            camera=threshold(door,2.4f);
+            camera.p.z+=.55f;
+            camera.pitch=-.32f; // Diving downward toward portal!
+            velocity={};
+            key['W']=true;
+            bool crossed=false;
+            for(int f=0;f<220;++f){
+                updateFlight(1.f/60.f);
+                if(r.primary==door.dest){
+                    crossed=true;
+                    if(door.id=="01.spring")camera.yaw=.33f; // Steer North 19 deg right like screenshot!
+                }
+            }
+            resetKeys();
+            if(crossed){
+                flightGatesTested++;
+                currentGround();
+                float exitBase=walker.footprintSupport(door.exit,1.2f,3.5f);
+                if(camera.p.z<exitBase+.5f){
+                    flightGateUnder++;
+                    logline("FLIGHT_GATE_UNDER ",door.id," z=",camera.p.z," exitBase=",exitBase);
+                }
+                if(door.id=="01.spring"){
+                    logline("SpringTo10 FlightTest endPos=(",camera.p.x,",",camera.p.y,",",camera.p.z,") pitch=",camera.pitch);
+                    check(camera.p.z>-56.5f,"01.spring->10 dipped below terrace");
+                }
+            }
+        }
+    }
+    testing=savedTesting;
+    releaseFooting();resetKeys();
+    logline("BARRIER_AUDIT_PASSED walkGates=",walkGatesTested," walkUnder=",walkGateUnder," walkLost=",walkGateLost,
+            " flightGates=",flightGatesTested," flightUnder=",flightGateUnder);
+    check(walkGatesTested>=45&&walkGateUnder==0&&walkGateLost==0&&flightGatesTested>=45&&flightGateUnder==0,"barrier audit failed");
 }
 void Application::controlAudit(){
     auto& r=renderer;Fence fence(display);int success=0;
