@@ -1,6 +1,6 @@
 # 天游 · Windows 漫游版手册
 
-[下载 Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.5/Play-Gensokyo.exe)　·　[8 个资源包发行页（1.1.1，1.1.5 沿用）](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)　·　[返回仓库首页](../README.md)
+[下载 Play-Gensokyo.exe](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/download/skywalk-v1.1.6/Play-Gensokyo.exe)　·　[8 个资源包发行页（1.1.1，1.1.6 沿用）](https://github.com/Chaotic-Pendulum/Gensokyo-3D/releases/tag/skywalk-v1.1.1)　·　[返回仓库首页](../README.md)
 
 ## 安装与首次启动
 
@@ -26,7 +26,7 @@
 | 步行跳跃翻越岩石障碍（支持二段跳） | 步行时按空格跳跃，半空再按空格可二段跳（回飞行按 T） |
 | 打开舆图、预设机位簿、房间门牌簿 | Tab、K、L |
 | 在舆图标记目的地并直达下一处交界 | 舆图内 Shift + Enter，随后按 B |
-| 切换附近结界、飞至结界前、穿越异界 | N、B，随后向前飞（或按 E） |
+| 切换附近结界、直达结界前、穿越异界 | N、B，随后向前走入或飞过（也可按 E；步行过门保持步行） |
 | 切换四档画质、帧率统计、全屏、按键帮助 | F（轻盈 / 流畅 / 精细 / 电影）、P、F11、H |
 | 返回上一地点、回起点、回主视角、退出 | Backspace、R、J、Esc |
 
