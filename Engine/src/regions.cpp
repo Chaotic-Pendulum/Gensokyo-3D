@@ -219,6 +219,17 @@ void Region::load(ID3D11Device* dev,const string& code,int i){
     vector<Surface> surfaces(h.matCount);g::read(sf,surfaces.data(),surfaces.size());
     shades=structured(dev,surfaces.data(),UINT(surfaces.size()),sizeof(Surface));
     lights.resize(material.lights);g::read(sf,lights.data(),lights.size());
+    repair=repairs::identify(code,h.length);
+    if(repair==repairs::Canal && h.numShapes==479 && h.numItems==150813){
+        // Ten chunks of the same stretched watercourse sedge, including all LODs.
+        auto tail=remove_if(items.begin(),items.end(),[](const Item& it){
+            u32 j=it.shape;
+            return ((j>=279&&j<=283)||(j>=412&&j<=416)) &&
+                it.center.x>5 && it.center.x<16 && it.center.y<-375 && it.half.y>50;
+        });
+        logline("Canal removed instances ",int(items.end()-tail));
+        items.erase(tail,items.end());
+    }
     buildGrid();loadCrowns(dev);
     if(code=="04"&&fs::exists(dataDir/"04.twig")){
         ifstream sheets(dataDir/"04.twig",ios::binary);
@@ -380,6 +391,7 @@ void RegionStream::loop(){
             auto& z=*ticket.region;
             const auto& p=z.pages[ticket.page];
             bytes.resize(p.bytes());z.file.seekg(p.fileOffset);g::read(z.file,bytes.data(),bytes.size());
+            repairs::patchPage(z.repair,reinterpret_cast<Vertex*>(bytes.data()),p.vertexCount);
             Ready ready;ready.work=ticket;
             ready.result.vb=buffer(dev,D3D11_BIND_VERTEX_BUFFER,p.vertexCount*sizeof(Vertex),bytes.data());
             ready.result.ib=buffer(dev,D3D11_BIND_INDEX_BUFFER,p.indexCount*4,bytes.data()+p.vertexCount*sizeof(Vertex));
@@ -506,6 +518,8 @@ void RenderPlan::visit(Region&z,RegionStream& loader,const Frustum& fr,V3 eye,fl
             if(cinema&&!sun&&!(flags&Instanced)&&r>39.f&&!(flags&(Foliage|Glass|Petals|Cutout)))requested=min(requested,2);
             if(!sun&&range<.75f&&r>.18f&&shape.levels[0].n<92000)requested=0;
             if(cinema&&!sun&&!(flags&(Instanced|Land))&&range<33.f&&z.name=="01")requested=0;
+            if(!sun && flags==Opaque && ((z.repair==repairs::Village&&range<19.f)||
+                (z.repair==repairs::Hall&&range<48.f)))requested=0;
             unsigned ideal=shape.levels[requested].page;
             int selected=requested;
             auto& idealPage=z.resident[ideal];idealPage.age=loader.stamp;

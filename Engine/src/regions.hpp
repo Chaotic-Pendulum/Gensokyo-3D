@@ -1,5 +1,6 @@
 #pragma once
 #include "core.hpp"
+#include "map_repairs.hpp"
 #include "photographic.hpp"
 namespace g {
 struct Portal{string id;wstring title;int src=-1,dest=-1;V3 entry,exit;float angle=0;V3 heading;float width=1.8f;int reverse=-1;string mate;};
@@ -59,6 +60,7 @@ struct Cell{
     V3 c,h;u32 first,n;float extent;
 };
 struct Region{
+    repairs::Site repair=repairs::Other;
     int index=-1;
     string name;
     ifstream file;
