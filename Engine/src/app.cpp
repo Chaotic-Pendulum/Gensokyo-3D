@@ -540,9 +540,10 @@ struct Application{
         if(!testing){
             try{
                 if(floorRegion!=renderer.primary||len2(camera.p-lastGroundQuery)>38.f*38.f)currentGround();
+                bool roofHit=walker.roofSweep(previous,camera.p,velocity);
                 float topZ=max(previous.z,camera.p.z)-.22f;
                 float lowZ=min(previous.z,camera.p.z)-1.85f;
-                if(topZ>lowZ){
+                if(!roofHit&&topZ>lowZ){
                     float gz=walker.footprintSupport({camera.p.x,camera.p.y,topZ},0.f,topZ-lowZ);
                     if(gz>-2000.f){
                         float minEye=gz+1.45f;
@@ -713,6 +714,7 @@ struct Application{
 #include "captures.inl"
 #include "motion.inl"
     void bench();
+    #include "map_audit.inl"
     void doorAudit();
     void controlAudit();
     void walkAudit();
@@ -725,6 +727,7 @@ struct Application{
         journal.open(output/"run.log",ios::binary|ios::trunc);
         logline("Skywalk 1.1.6 (resources 1.1.1)");init();
         if(testing&&args.has(L"--bake"))bakeVolumes(renderer,utf8(args.get(L"--sites",L"")),args.number(L"--directions",40),args.number(L"--map-size",2048),args.has(L"--replace"));
+        else if(testing&&args.has(L"--map-audit"))mapAudit();
         else if(testing&&args.has(L"--gates-test"))doorAudit();
         else if(testing&&args.has(L"--catalogue"))catalogueAudit(false);
         else if(testing&&args.has(L"--route-album"))catalogueAudit(true);

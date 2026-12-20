@@ -1,6 +1,8 @@
 #pragma once
 #include "core.hpp"
 #include "contact_format.hpp"
+#include "map_repairs.hpp"
+#include "ground_patches.hpp"
 namespace g {
 // Only the triangle index is mapped. Touching a 3-D neighbourhood brings
 // the corresponding pages into memory, and leaves all other rooms alone.
@@ -10,7 +12,9 @@ class ContactMap {
     const ContactNode* nodes=nullptr;
     const ContactTriangle* tris=nullptr;
     u32 nodeCount=0,faceCount=0;
+    repairs::GroundPatches ground;
 public:
+    repairs::Site site=repairs::Other;
     ContactMap()=default;ContactMap(const ContactMap&)=delete;
     ContactMap& operator=(const ContactMap&)=delete;
     ~ContactMap(){
@@ -30,11 +34,21 @@ public:
         check(!memcmp(h.magic,"GSKFLR01",8)&&h.version==1&&h.archiveBytes==archiveBytes&&
             h.extent==u64(extent.QuadPart)&&h.extent==sizeof(ContactHeader)+h.nodes*sizeof(ContactNode)+
             h.faces*sizeof(ContactTriangle)&&h.nodes>0&&h.faces>0,"out of date walk map");
+        site=repairs::identify(where.stem().string(),archiveBytes);
+        ground.load(dataDir/(where.stem().string()+".wld"),archiveBytes);
         nodeCount=h.nodes;faceCount=h.faces;
         nodes=reinterpret_cast<const ContactNode*>(bytes+sizeof(ContactHeader));
         tris=reinterpret_cast<const ContactTriangle*>(nodes+h.nodes);
     }
     template<class Callback>void visit(V3 low,V3 high,Callback consume)const{
+        if(!ground.visit(low,high,consume))return;
+        if(site==repairs::Temple){
+            for(auto& d:repairs::pads){
+                if(high.z<d.z||low.z>d.z||high.x<d.x0||low.x>d.x1||high.y<d.y0||low.y>d.y1)continue;
+                V3 a{d.x0,d.y0,d.z},b{d.x1,d.y0,d.z},c{d.x1,d.y1,d.z},e{d.x0,d.y1,d.z};
+                if(!consume(a,b,c)||!consume(a,c,e))return;
+            }
+        }
         for(u32 j=0;j<nodeCount;){
             const ContactNode& q=nodes[j];
             const V3 a=q.minimum,b=q.maximum;
@@ -52,7 +66,15 @@ public:
                     const u16* r=triangle.xyz[n];
                     return a+V3{float(r[0]),float(r[1]),float(r[2])}*scale;
                 };
-                if(!consume(vertex(0),vertex(1),vertex(2)))return;
+                auto x=vertex(0),y=vertex(1),z=vertex(2);
+                if(site==repairs::Canal && repairs::sedge(x,y,z))continue;
+                if(site==repairs::Hall){
+                    for(auto v:{&x,&y,&z})if(repairs::post(*v))v->z-=.48f;
+                }
+                if(site==repairs::Village){
+                    repairs::cap(x);repairs::cap(y);repairs::cap(z);
+                }
+                if(!consume(x,y,z))return;
             }
         }
     }
@@ -79,6 +101,50 @@ struct OnFoot {
         active.push_back(owned[i].get());
     }
     void clear(){active.clear();}
+    // Sweep the leading end of a flying body. Never treat a tree canopy,
+    // a road or a floor under a village roof as the roof itself.
+    bool roofSweep(V3 start,V3& goal,V3& speed)const{
+        V3 delta=goal-start;
+        if(len2(delta)<1.e-10f)return false;
+        float hit=2;
+        V3 normal{};
+        for(auto layer:active){
+            const bool village=layer->site==repairs::Village;
+            if(!village && layer->site!=repairs::Hall)continue;
+            V3 l=lo(start,goal)-V3{.01f,.01f,1.46f},h=hi(start,goal)+V3{.01f,.01f,.01f};
+            if(village?(l.z>14||h.z<1.50f||l.x>110||h.x<-110||l.y>61||h.y<-61):
+                (l.z>33||h.z<12||l.x>22||h.x<-22||l.y>145||h.y<107))continue;
+            layer->visit(l,h,[&](V3 a,V3 b,V3 c){
+                V3 e=b-a,f=c-a,n=cross(e,f);
+                float nn=len2(n),den=dot(delta,n);
+                if(nn<1.e-12f||n.z*n.z<.04f*nn||fabsf(den)<1.e-8f)return true;
+                // The sign of den*n.z is independent of triangle winding.
+                V3 p=start-V3{0,0,den*n.z<0.f?1.45f:0.f};
+                float t=dot(a-p,n)/den;
+                if(t<0||t>1||t>=hit)return true;
+                V3 q=p+delta*t;
+                float u=dot(cross(q-a,f),n)/nn,v=dot(cross(e,q-a),n)/nn;
+                if(u<-.0002f||v<-.0002f||u+v>1.0002f)return true;
+                if(village){
+                    bool onDeck=false;
+                    for(const auto& roof:repairs::roofs){
+                        float along=roof.axis?q.x:q.y,side=roof.axis?q.y:q.x;
+                        if(along<roof.a-.12f||along>roof.b+.12f||
+                           side<roof.left-.12f||side>roof.right+.12f)continue;
+                        float dz=q.z-roof.height(side);
+                        if(dz>=-.24f&&dz<=.34f){onDeck=true;break;}
+                    }
+                    if(!onDeck)return true;
+                }else if(q.z<12||q.z>33||fabsf(q.x)>22||q.y<107||q.y>145)return true;
+                hit=t;normal=unit(n);
+                return true;
+            });
+        }
+        if(hit>1)return false;
+        goal=start+delta*max(0.f,hit-.012f/len(delta));
+        speed-=normal*dot(speed,normal);
+        return true;
+    }
     static float groundZ(V3 a,V3 b,V3 c,float x,float y){
         V3 e=b-a,f=c-a,n=cross(e,f);
         if(abs(n.z)<.000001f||n.z*n.z<len2(n)*.459f)return -1.e9f;
